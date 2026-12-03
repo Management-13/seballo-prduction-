@@ -1,0 +1,8 @@
+{
+  "name": "Remix Seballo Productions \u0026 Portal Multimedios",
+  "description": "Plataforma integral y ecosistema multimedios de Seballo Productions y G\u0026S Radio TV. Emisora 24/7 en vivo, noticias, carrusel 8K Ultra HD, directorio de artistas, televisión y eventos. Management Tech Geo (Tel: 8099831578).",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

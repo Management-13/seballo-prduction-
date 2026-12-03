@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seballo Portal Digital & Multimedios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1D6BE8;
+      --primary-deep: #0047AB;
+      --accent: #FF4D5A;
+      --accent-deep: #D62839;
+      --accent-glow: rgba(255, 77, 90, 0.45);
+      --bg-dark: #070B16;
+      --bg-soft: #0D1424;
+      --card-bg: #121B2F;
+      --card-hover: #18243D;
+      --text-main: #FFFFFF;
+      --text-muted: #9AA8C1;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --gold: #FFB703;
+      --sky: #38BDF8;
+      --radius: 16px;
+      --font-display: 'Sora', 'Segoe UI', Arial, sans-serif;
+      --font-body: 'Inter', 'Segoe UI', Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 500px at 10% -10%, rgba(29,107,232,0.22), transparent 60%),
+        radial-gradient(800px 500px at 100% 0%, rgba(255,77,90,0.14), transparent 60%),
+        var(--bg-dark);
+      font-family: var(--font-body);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .portal-container {
+      width: 100%;
+      max-width: 1450px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* ============ CINTA EN VIVO ============ */
+    .live-ticker {
+      width: 100%;
+      background: linear-gradient(90deg, #17213A, #101829);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: flex;
+      align-items: stretch;
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .pulse-badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 0 18px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .pulse-dot {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: #fff;
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.7); }
+      70% { box-shadow: 0 0 0 9px rgba(255,255,255,0); }
+      100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+    }
+
+    .ticker-track {
+      flex: 1;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding: 13px 0;
+      mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+    }
+
+    .ticker-move {
+      display: inline-flex;
+      white-space: nowrap;
+      animation: ticker 38s linear infinite;
+    }
+
+    .ticker-move:hover { animation-play-state: paused; }
+
+    .ticker-content {
+      font-size: 14px;
+      color: #E2E8F0;
+      font-weight: 500;
+      padding: 0 40px;
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ============ HEADER ============ */
+    .main-header {
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(29,107,232,0.28), rgba(255,77,90,0.14) 70%),
+        #0E1628;
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 34px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-bottom: 30px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+
+    .main-header::after {
+      content: "";
+      position: absolute;
+      right: -80px; top: -80px;
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent-glow), transparent 70%);
+      pointer-events: none;
+    }
+
+    .brand-group { position: relative; z-index: 1; }
+
+    .brand-group h1 {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 800;
+      color: #FFFFFF;
+      text-transform: uppercase;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+
+    .brand-group h1 span {
+      background: linear-gradient(90deg, #FF4D5A, #FFB703);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .brand-group p {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-top: 10px;
+      max-width: 560px;
+      line-height: 1.5;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-extra {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(255,255,255,0.12);
+      transition: transform 0.25s, background 0.25s, box-shadow 0.25s;
+    }
+
+    .btn-extra:hover {
+      background: var(--primary-deep);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(0,71,171,0.45);
+    }
+
+    .btn-extra-accent { background: var(--accent); }
+    .btn-extra-accent:hover {
+      background: var(--accent-deep);
+      box-shadow: 0 10px 24px rgba(255,77,90,0.4);
+    }
+
+    /* ============ CLIMA Y HORA ============ */
+    .weather-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .weather-card {
+      background: linear-gradient(160deg, #15203A, var(--card-bg));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-right: 4px solid var(--sky);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .weather-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 34px rgba(0,0,0,0.4);
+    }
+
+    .time-card { border-right-color: var(--gold); }
+
+    .weather-city {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: #FFF;
+      margin-bottom: 4px;
+    }
+
+    .weather-desc { font-size: 13px; color: var(--text-muted); }
+
+    .weather-temp {
+      font-family: var(--font-display);
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--sky);
+    }
+
+    .time-display {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ============ CARRUSEL MULTIMEDIA ============ */
+    .carousel-section-container {
+      background: linear-gradient(180deg, #131D33, #0E1628);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 24px;
+      margin-bottom: 40px;
+      position: relative;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    }
+
+    .carousel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .carousel-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: #FFF;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .carousel-title::before {
+      content: "";
+      width: 6px; height: 22px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, var(--accent), var(--gold));
+    }
+
+    .carousel-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .carousel-counter {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .carousel-counter b { color: #FFF; }
+
+    .tool-btn {
+      background: rgba(255,255,255,0.06);
+      color: #FFF;
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: var(--font-body);
+      transition: background 0.25s;
+    }
+
+    .tool-btn:hover { background: rgba(255,255,255,0.14); }
+
+    .carousel-viewport {
+      width: 100%;
+      height: clamp(300px, 52vw, 560px);
+      border-radius: 16px;
+      position: relative;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid var(--border);
+      touch-action: pan-y;
+    }
+
+    .carousel-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.03);
+      transition: opacity 0.7s ease, transform 0.9s ease, visibility 0.7s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .carousel-slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+      z-index: 2;
+    }
+
+    .slide-backdrop {
+      position: absolute;
+      inset: -30px;
+      background-size: cover;
+      background-position: center;
+      filter: blur(28px) brightness(0.45) saturate(1.2);
+    }
+
+    .carousel-slide img {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .carousel-slide iframe {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #000;
+    }
+
+    .carousel-slide.is-video,
+    .carousel-slide.is-reel {
+      transform: none;
+      background: #000;
+      transition: opacity 0.4s ease, visibility 0.4s;
+    }
+
+    .carousel-slide.is-video .slide-backdrop,
+    .carousel-slide.is-reel .slide-backdrop { display: none; }
+
+    .video-help {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .video-help.show { display: flex; }
+
+    .video-help a {
+      color: #fff;
+      background: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+
+    /* El Reel de Instagram es vertical: se centra */
+    .carousel-slide.is-reel iframe {
+      max-width: 420px;
+      background: #fff;
+    }
+
+    .media-badge {
+      position: absolute;
+      top: 16px; left: 16px;
+      z-index: 5;
+      background: rgba(7,11,22,0.7);
+      border: 1px solid var(--border-strong);
+      color: #FFF;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .media-badge.video { background: rgba(255,77,90,0.85); border-color: transparent; }
+
+    .carousel-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.45) 55%, transparent);
+      padding: 60px 90px 26px;
+      color: #FFF;
+      font-family: var(--font-display);
+      font-size: clamp(14px, 1.8vw, 19px);
+      font-weight: 700;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* En video/reel el caption sube para no tapar los controles del reproductor */
+    .carousel-slide.is-video .carousel-caption,
+    .carousel-slide.is-reel .carousel-caption {
+      top: 0; bottom: auto;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.75), transparent);
+      padding: 18px 90px 50px 160px;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px; height: 48px;
+      background: rgba(7,11,22,0.65);
+      color: #FFF;
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+      z-index: 10;
+      font-size: 18px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      transition: background 0.25s, transform 0.25s;
+    }
+
+    .carousel-btn:hover {
+      background: var(--accent);
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .carousel-prev { left: 16px; }
+    .carousel-next { right: 16px; }
+
+    .carousel-progress {
+      position: absolute;
+      left: 0; bottom: 0;
+      height: 4px;
+      width: 0;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      z-index: 11;
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 18px 0 14px;
+      flex-wrap: wrap;
+    }
+
+    .dot {
+      width: 9px; height: 9px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255,255,255,0.25);
+      cursor: pointer;
+      transition: width 0.3s, background 0.3s;
+    }
+
+    .dot.active { width: 28px; background: var(--accent); }
+
+    .carousel-thumbs {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      scroll-snap-type: x proximity;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,0.25) transparent;
+    }
+
+    .thumb {
+      flex: 0 0 auto;
+      width: 150px;
+      height: 88px;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      border: 2px solid transparent;
+      background: #0A1020;
+      opacity: 0.6;
+      transition: opacity 0.25s, border-color 0.25s, transform 0.25s;
+      scroll-snap-align: start;
+      padding: 0;
+    }
+
+    .thumb:hover { opacity: 1; transform: translateY(-2px); }
+    .thumb.active { opacity: 1; border-color: var(--accent); }
+
+    .thumb img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb .thumb-icon {
+      width: 100%; height: 100%;
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      background: linear-gradient(135deg, #1D6BE8, #FF4D5A);
+    }
+
+    .thumb .thumb-num {
+      position: absolute;
+      left: 6px; bottom: 6px;
+      background: rgba(0,0,0,0.7);
+      color: #FFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .carousel-viewport:fullscreen { height: 100vh; border-radius: 0; }
+
+    /* ============ TITULOS DE SECCION ============ */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 44px 0 22px 0;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .section-header::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: -1px;
+      width: 90px; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      border-radius: 3px;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(16px, 2.2vw, 21px);
+      font-weight: 700;
+      color: #FFF;
+    }
+
+    .section-header .icon-tag {
+      background: rgba(29,107,232,0.25);
+      border: 1px solid rgba(56,189,248,0.25);
+      color: var(--sky);
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 18px;
+    }
+
+    /* ============ NOTICIAS ============ */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+      margin-bottom: 35px;
+    }
+
+    .news-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      text-decoration: none;
+      color: var(--text-main);
+      transition: transform 0.3s, background 0.3s, border-color 0.3s, box-shadow 0.3s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .news-card:hover {
+      transform: translateY(-6px);
+      background: var(--card-hover);
+      border-color: var(--sky);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.5);
+    }
+
+    .card-thumb {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid var(--border);
+      transition: transform 0.5s;
+    }
+
+    .news-card:hover .card-thumb,
+    .tech-card:hover .card-thumb { transform: scale(1.04); }
+
+    .thumb-wrap { overflow: hidden; }
+
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+    }
+
+    .category-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--sky);
+      background: rgba(56,189,248,0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .news-card-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .news-card-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.55;
+    }
+
+    /* ============ HISTORIAS ============ */
+    .stories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 26px;
+      margin-bottom: 35px;
+    }
+
+    .story-card {
+      background: linear-gradient(180deg, #15203A, var(--card-bg));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .story-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+
+    .story-img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .story-content {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .story-tag {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+    }
+
+    .story-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      color: #FFF;
+      line-height: 1.25;
+    }
+
+    .story-body {
+      font-size: 14px;
+      color: #CBD5E1;
+      line-height: 1.7;
+    }
+
+    .story-list { list-style: none; padding: 0; margin: 4px 0; }
+
+    .story-list li {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+      line-height: 1.5;
+    }
+
+    .story-hashtag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sky);
+      margin-top: 4px;
+      line-height: 1.6;
+    }
+
+    /* ============ TECNOLOGIA ============ */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+      margin-bottom: 35px;
+    }
+
+    .tech-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s, background 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .tech-card:hover {
+      transform: translateY(-6px);
+      background: var(--card-hover);
+      border-color: var(--sky);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.5);
+    }
+
+    .tech-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+    }
+
+    .tech-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--sky);
+      background: rgba(56,189,248,0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .tech-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: #FFF;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .tech-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    /* ============ FE ============ */
+    .faith-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+      margin-bottom: 35px;
+    }
+
+    .faith-card {
+      background: linear-gradient(180deg, #1A2238, var(--card-bg));
+      border: 1px solid rgba(255, 183, 3, 0.3);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    }
+
+    .faith-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255,183,3,0.7);
+      box-shadow: 0 18px 40px rgba(255,183,3,0.12);
+    }
+
+    .faith-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+    }
+
+    .faith-quote {
+      font-size: 15px;
+      font-style: italic;
+      color: #F8FAFC;
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .faith-verse {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gold);
+      text-align: right;
+    }
+
+    /* ============ TV ============ */
+    .tv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+      margin-bottom: 35px;
+    }
+
+    .tv-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .tv-card:hover {
+      transform: translateY(-6px);
+      border-color: #10B981;
+      box-shadow: 0 18px 40px rgba(16,185,129,0.12);
+    }
+
+    .tv-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+    }
+
+    .live-label { font-size: 11px; color: #10B981; font-weight: 800; }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      background: #10B981;
+      border-radius: 50%;
+      margin-right: 6px;
+      animation: blink 1.6s infinite;
+    }
+
+    @keyframes blink { 50% { opacity: 0.3; } }
+
+    .btn-play {
+      background: linear-gradient(90deg, var(--accent), var(--accent-deep));
+      color: #FFF;
+      text-align: center;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      margin-top: 16px;
+      display: block;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .btn-play:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px var(--accent-glow);
+    }
+
+    /* ============ REDES ============ */
+    .social-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+    }
+
+    .social-box {
+      background: linear-gradient(180deg, #15203A, var(--card-bg));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+    }
+
+    .social-box-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .social-links { display: flex; flex-direction: column; gap: 10px; }
+
+    .s-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: #FFF;
+      font-weight: 700;
+      font-size: 14px;
+      transition: transform 0.25s, box-shadow 0.25s, filter 0.25s;
+    }
+
+    .s-btn:hover {
+      transform: translateX(5px);
+      filter: brightness(1.12);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.4);
+    }
+
+    .s-yt { background: #CC0000; }
+    .s-fb { background: #1877F2; }
+    .s-ig { background: linear-gradient(90deg, #DC2743, #F58529); }
+    .s-tk { background: #000000; border: 1px solid #333; }
+    .s-tw { background: #1DA1F2; }
+    .s-sc { background: #FFFC00; color: #000 !important; }
+
+    .portal-footer {
+      margin-top: 50px;
+      padding: 26px 0 10px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    /* ============ ESCENA 3D (Three.js) EN LA PORTADA ============ */
+    .hero3d {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero3d canvas { display: block; width: 100%; height: 100%; }
+
+    /* ============ PULIDO VISUAL ============ */
+    ::selection { background: var(--accent); color: #fff; }
+
+    body::-webkit-scrollbar { width: 11px; }
+    body::-webkit-scrollbar-track { background: var(--bg-dark); }
+    body::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--accent), var(--primary)); border-radius: 10px; border: 2px solid var(--bg-dark); }
+
+    .brand-group h1 span {
+      background-size: 200% 100%;
+      animation: shimmerTxt 6s linear infinite;
+    }
+    @keyframes shimmerTxt { 0% { background-position: 0 0; } 100% { background-position: -200% 0; } }
+
+    .btn-extra { position: relative; overflow: hidden; }
+    .btn-extra::after {
+      content: "";
+      position: absolute;
+      top: 0; left: -70%;
+      width: 40%; height: 100%;
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,0.3), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.6s ease;
+      pointer-events: none;
+    }
+    .btn-extra:hover::after { left: 130%; }
+
+    .section-header h2 { text-shadow: 0 0 22px rgba(56,189,248,0.25); }
+    .section-header .icon-tag { box-shadow: 0 0 18px rgba(56,189,248,0.2); }
+
+    .carousel-section-container { box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,77,90,0.08), 0 0 60px rgba(29,107,232,0.12); }
+    .weather-card:hover, .social-box:hover { box-shadow: 0 14px 34px rgba(0,0,0,0.4), 0 0 24px rgba(56,189,248,0.12); }
+    .social-box { transition: transform 0.3s, box-shadow 0.3s; }
+    .social-box:hover { transform: translateY(-4px); }
+
+    /* Entrada suave al hacer scroll (la agrega el script; sin script todo se ve normal) */
+    .rv { opacity: 0; }
+    .rv.in { opacity: 1; animation: rvIn 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s) backwards; }
+    @keyframes rvIn { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+
+    /* ============ PIE DE PÁGINA ============ */
+    .portal-footer { padding: 34px 0 14px; }
+    .foot-brand {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      color: #FFF;
+      text-transform: uppercase;
+      letter-spacing: -0.3px;
+      margin-bottom: 6px;
+    }
+    .foot-brand span {
+      background: linear-gradient(90deg, #FF4D5A, #FFB703);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .foot-links, .foot-social { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 8px; margin: 14px 0 0; }
+    .foot-links a, .foot-social a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: color 0.25s, background 0.25s, border-color 0.25s;
+    }
+    .foot-links a:hover, .foot-social a:hover { color: #FFF; background: rgba(255,255,255,0.08); border-color: var(--border); }
+    .foot-social a { border-color: var(--border); }
+    .portal-footer p { margin: 18px auto 0; max-width: 820px; }
+    .portal-footer .foot-legal { font-size: 12px; opacity: 0.85; }
+    .foot-top {
+      display: inline-block;
+      margin-top: 20px;
+      color: #fff;
+      background: var(--accent);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 999px;
+      transition: transform 0.25s, background 0.25s;
+    }
+    .foot-top:hover { background: var(--accent-deep); transform: translateY(-2px); }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 720px) {
+      .portal-container { padding: 12px; }
+      .main-header { padding: 22px; }
+      .carousel-section-container { padding: 14px; }
+      .carousel-caption { padding: 40px 18px 18px; }
+      .carousel-slide.is-video .carousel-caption,
+      .carousel-slide.is-reel .carousel-caption { padding: 14px 14px 36px 110px; font-size: 13px; }
+      .carousel-btn { width: 40px; height: 40px; font-size: 15px; }
+      .carousel-prev { left: 8px; }
+      .carousel-next { right: 8px; }
+      .thumb { width: 112px; height: 68px; }
+      .media-badge { top: 10px; left: 10px; font-size: 11px; }
+      .hero3d { opacity: 0.6; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
+      .rv { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="portal-container" id="inicio">
+
+  <!-- Cinta EN VIVO -->
+  <div class="live-ticker">
+    <span class="pulse-badge"><span class="pulse-dot"></span> EN VIVO</span>
+    <div class="ticker-track">
+      <div class="ticker-move">
+        <span class="ticker-content">Portal Seballo: Clima en tiempo real, tecnología, TV en vivo y accesos directos oficiales actualizados.</span>
+        <span class="ticker-content">Portal Seballo: Clima en tiempo real, tecnología, TV en vivo y accesos directos oficiales actualizados.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header Principal -->
+  <div class="main-header" id="main-header">
+    <div class="hero3d" id="hero3d" aria-hidden="true"></div>
+    <div class="brand-group">
+      <h1>SEBALLO <span>PORTAL DIGITAL</span></h1>
+      <p>Noticias, Clima en Tiempo Real, Televisión, Tecnología y Reflexiones de Fe</p>
+    </div>
+    <div class="header-actions">
+      <a href="#seccion-noticias" class="btn-extra">📰 Noticias Locales</a>
+      <a href="#seccion-tv" class="btn-extra btn-extra-accent">📺 TV en Vivo</a>
+      <a href="#seccion-historias" class="btn-extra">🎙️ Historias de Vida</a>
+      <a href="#seccion-fe" class="btn-extra">📖 Frases Cristianas</a>
+    </div>
+  </div>
+
+  <!-- WIDGETS DEL TIEMPO Y HORA -->
+  <div class="section-header">
+    <span class="icon-tag">🌤️</span>
+    <h2>Clima, Temperatura & Hora en Vivo (República Dominicana)</h2>
+  </div>
+
+  <div class="weather-container">
+    <div class="weather-card time-card">
+      <div>
+        <div class="weather-city">Hora Local (RD)</div>
+        <div class="weather-desc">Santo Domingo, D.N.</div>
+      </div>
+      <div class="time-display" id="clock-rd">--:--:--</div>
+    </div>
+
+    <div class="weather-card">
+      <div>
+        <div class="weather-city">Santo Domingo</div>
+        <div class="weather-desc">⛅ Parcialmente Nublado</div>
+      </div>
+      <div class="weather-temp">29°C</div>
+    </div>
+
+    <div class="weather-card">
+      <div>
+        <div class="weather-city">Santiago</div>
+        <div class="weather-desc">☀️ Sol Radiante</div>
+      </div>
+      <div class="weather-temp">31°C</div>
+    </div>
+
+    <div class="weather-card">
+      <div>
+        <div class="weather-city">Punta Cana</div>
+        <div class="weather-desc">🌤️ Despejado</div>
+      </div>
+      <div class="weather-temp">28°C</div>
+    </div>
+  </div>
+
+  <!-- 🌟 CARRUSEL MULTIMEDIA COMPLETO (con los 2 videos de Drive) -->
+  <div class="carousel-section-container" id="carousel">
+    <div class="carousel-head">
+      <div class="carousel-title">🎞️ Galería Multimedia & Destacados (Carrusel Exclusivo)</div>
+      <div class="carousel-meta">
+        <span class="carousel-counter" aria-live="polite"><b id="cur-num">1</b> / <span id="tot-num">10</span></span>
+        <button class="tool-btn" id="btn-auto" type="button" aria-pressed="true">⏸ Pausar</button>
+        <button class="tool-btn" id="btn-full" type="button">⛶ Pantalla completa</button>
+      </div>
+    </div>
+
+    <div class="carousel-viewport" id="viewport">
+
+    <!-- Slide 1: Promo Oficial / Presentación -->
+<div class="carousel-slide active is-video" data-type="video" data-thumb="🎬">
+  <div class="slide-backdrop" style="background:linear-gradient(135deg,#0F172A,#1E293B);"></div>
+  <iframe src="https://drive.google.com/file/d/1u260q5LIkLRqTRuHiWgDc_o2RmK9s2ks/preview" title="Spot Oficial - Seballo Productions" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+  <span class="media-badge video 8k" style="background:#E50914; color:#ffffff; font-weight:bold; padding:4px 10px; border-radius:4px; font-size:11px;">▶ SPOT OFICIAL | 8K ULTRA HD</span>
+  <div class="carousel-caption">🎬 Presentación Oficial — Seballo Productions & Portal Digital</div>
+</div>
+
+<!-- Slide 2: Transmisión Especial / Producción Audiovisual -->
+<div class="carousel-slide is-video" data-type="video" data-thumb="🎬">
+  <div class="slide-backdrop" style="background:linear-gradient(135deg,#0F172A,#1E293B);"></div>
+  <iframe src="https://drive.google.com/file/d/1sVo5uGIncnftsA2fd0Jkv-HeE6lRtQeF/preview" title="Transmisión Especial - Seballo Multimedios" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+  <span class="media-badge video 8k" style="background:#1D6BE8; color:#ffffff; font-weight:bold; padding:4px 10px; border-radius:4px; font-size:11px;">▶ TRANSMISIÓN ESPECIAL | 8K ULTRA HD</span>
+  <div class="carousel-caption">🎥 Producción Audiovisual & Contenido Exclusivo — Seballo Multimedios</div>
+</div>
+
+<!-- Slide 3: Cobertura de Eventos / Comunicaciones -->
+<div class="carousel-slide is-video" data-type="video" data-thumb="🎬">
+  <div class="slide-backdrop" style="background:linear-gradient(135deg,#0F172A,#1E293B);"></div>
+  <iframe src="https://drive.google.com/file/d/15cfdUBWEn-y0vBGyUf_737yBXnR2c9N9/preview" title="Cobertura Especial - Eventos Comunitarios" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+  <span class="media-badge video 8k" style="background:#10B981; color:#ffffff; font-weight:bold; padding:4px 10px; border-radius:4px; font-size:11px;">▶ COBERTURA EN VIVO | 8K ULTRA HD</span>
+  <div class="carousel-caption">🎙️ Cobertura Especial & Eventos Comunitarios en Directo</div>
+</div>
+
+<!-- Slide 4: Entretenimiento & Música / G&S Radio TV -->
+<div class="carousel-slide is-video" data-type="video" data-thumb="🎬">
+  <div class="slide-backdrop" style="background:linear-gradient(135deg,#0F172A,#1E293B);"></div>
+  <iframe src="https://drive.google.com/file/d/1epV3pXsz-8fY7ApkEjoLC2bg5QVoti_I/preview" title="G&S Radio TV - Entretenimiento 24/7" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+  <span class="media-badge video 8k" style="background:#FFB703; color:#000000; font-weight:bold; padding:4px 10px; border-radius:4px; font-size:11px;">▶ G&S RADIO TV | 8K ULTRA HD</span>
+  <div class="carousel-caption">🎵 Segmento de Música, Cultura & Entretenimiento Digital</div>
+</div>
+
+<!-- Slide 5: Entrevista & Liderazgo / Testimonios -->
+<div class="carousel-slide is-video" data-type="video" data-thumb="🎬">
+  <div class="slide-backdrop" style="background:linear-gradient(135deg,#0F172A,#1E293B);"></div>
+  <iframe src="https://drive.google.com/file/d/18XtK-kR9ShHEWGApekSH8NkMnkZ26lgj/preview" title="Entrevista Exclusiva - Diálogo Abierto" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+  <span class="media-badge video 8k" style="background:#8B5CF6; color:#ffffff; font-weight:bold; padding:4px 10px; border-radius:4px; font-size:11px;">▶ ENTREVISTA EXCLUSIVA | 8K ULTRA HD</span>
+  <div class="carousel-caption">🗣️ Entrevista & Diálogo con Figuras Destacadas de la Comunidad</div>
+</div>
+
+<!-- Slide 6: Master Broadcast / Cierre de Galería -->
+<div class="carousel-slide is-video" data-type="video" data-thumb="🎬">
+  <div class="slide-backdrop" style="background:linear-gradient(135deg,#0F172A,#1E293B);"></div>
+  <iframe src="https://drive.google.com/file/d/1gSY_4-Qqd8PwAaUPimI0grAKSI5eKzsO/preview" title="Resumen Ejecutivo - Seballo Digital" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+  <span class="media-badge video 8k" style="background:#06B6D4; color:#ffffff; font-weight:bold; padding:4px 10px; border-radius:4px; font-size:11px;">▶ RESUMEN DE PRODUCCIÓN | 8K ULTRA HD</span>
+  <div class="carousel-caption">📹 Resumen de Proyectos Audiovisuales — Seballo Portal Digital</div>
+</div>
+
+      <!-- Slide 7 -->
+      <div class="carousel-slide" data-type="image">
+        <div class="slide-backdrop"></div>
+        <img src="https://lh3.googleusercontent.com/d/17GTNCQPfqjZxByb_4FXYoWYyJsmskRA2" alt="Galería Seballo">
+        <span class="media-badge">📷 FOTO</span>
+        <div class="carousel-caption">🌟 Momentos estelares de nuestra programación</div>
+      </div>
+
+      <!-- Slide Nuevo: Video Ultra HD 8K de Google Drive -->
+        <div class="carousel-slide is-video" data-type="video" data-thumb="🎬" data-quality="8K">
+        <div class="slide-backdrop" style="background:linear-gradient(135deg,#0F172A,#1E293B);"></div>
+        <iframe src="https://drive.google.com/file/d/18XtK-kR9ShHEWGApekSH8NkMnkZ26lgj/preview" title="Producción Master 8K Ultra HD - Seballo Portal" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen loading="lazy"></iframe>
+        <span class="media-badge video 8k" style="background:#3B82F6; color:#ffffff; font-weight:bold; padding:4px 10px; border-radius:4px; font-size:11px; letter-spacing:1px;">▶ 8K ULTRA HD</span>
+        <div class="carousel-caption">🎬 Celebracion En Cancha La Puya .RD. Ultra HD — Seballo Portal Digital & Multimedios</div>
+      </div>
+
+      <!-- Slide 9: VIDEO 2 (Google Drive) -->
+      <div class="carousel-slide is-video" data-type="video" data-thumb="🎥" data-open="https://drive.google.com/file/d/1sLBzqGvL7Cg8XiPGkJhmjpd3sk_yktJv/view">
+        <div class="slide-backdrop" style="background:linear-gradient(135deg,#FF4D5A,#FFB703);"></div>
+        <iframe data-src="https://drive.google.com/file/d/1sLBzqGvL7Cg8XiPGkJhmjpd3sk_yktJv/preview" title="Video Oficial / Spot de Producción - Seballo Productions" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="no-referrer"></iframe>
+        <span class="media-badge video">▶ VIDEO</span>
+        <div class="carousel-caption">🎥 Video Oficial / Spot de Producción - Seballo Productions</div>
+      </div>
+
+      <!-- Slide 10: Reel de Instagram -->
+      <div class="carousel-slide is-reel" data-type="reel" data-thumb="📲" data-open="https://www.instagram.com/reel/DdICZJIRGuA/">
+        <div class="slide-backdrop" style="background:linear-gradient(135deg,#DC2743,#F58529);"></div>
+        <iframe data-src="https://www.instagram.com/reel/DdICZJIRGuA/embed" title="Reel Oficial de Instagram" scrolling="no" allowtransparency="true" allowfullscreen referrerpolicy="no-referrer"></iframe>
+        <span class="media-badge video">▶ REEL</span>
+        <div class="carousel-caption">📲 Reel Oficial de Instagram</div>
+      </div>
+
+      <button class="carousel-btn carousel-prev" type="button" aria-label="Anterior" onclick="moveSlide(-1)">❮</button>
+      <button class="carousel-btn carousel-next" type="button" aria-label="Siguiente" onclick="moveSlide(1)">❯</button>
+      <div class="carousel-progress" id="progress"></div>
+    </div>
+
+    <div class="video-help" id="video-help">¿El video no carga o se ve entrecortado? <a id="video-open" href="#" target="_blank" rel="noopener">Abrir en ventana nueva ↗</a></div>
+    <div class="carousel-dots" id="dots" role="tablist" aria-label="Diapositivas"></div>
+    <div class="carousel-thumbs" id="thumbs"></div>
+  </div>
+
+  <!-- ACCESOS DIRECTOS NOTICIAS -->
+  <div class="section-header" id="seccion-noticias">
+    <span class="icon-tag">📰</span>
+    <h2>Categorías de Noticias & Periódico Digital</h2>
+  </div>
+
+  <div class="news-grid">
+    <a href="https://listindiario.com/" target="_blank" rel="noopener" class="news-card">
+      <div class="thumb-wrap"><img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=600&q=80" alt="Listín Diario" class="card-thumb"></div>
+      <div class="card-body">
+        <div>
+          <span class="category-tag">Locales</span>
+          <div class="news-card-title">🇩🇴 Noticias Locales | Listín Diario</div>
+          <div class="news-card-desc">Acceso directo a las informaciones locales, portadas del día y acontecimientos del país.</div>
+        </div>
+        <span style="font-size:13px; font-weight:700; color:#38BDF8;">Ir a Listín Diario ➔</span>
+      </div>
+    </a>
+
+    <a href="https://listindiario.com/la-republica" target="_blank" rel="noopener" class="news-card">
+      <div class="thumb-wrap"><img src="https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=600&q=80" alt="Nacionales" class="card-thumb"></div>
+      <div class="card-body">
+        <div>
+          <span class="category-tag">Nacionales</span>
+          <div class="news-card-title">🇩🇴 República & Sucesos</div>
+          <div class="news-card-desc">Política, reportes de la comunidad y actualidad nacional en tiempo real.</div>
+        </div>
+        <span style="font-size:13px; font-weight:700; color:#38BDF8;">Acceder Sección ➔</span>
+      </div>
+    </a>
+
+    <a href="https://listindiario.com/economia" target="_blank" rel="noopener" class="news-card">
+      <div class="thumb-wrap"><img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=600&q=80" alt="Economía" class="card-thumb"></div>
+      <div class="card-body">
+        <div>
+          <span class="category-tag">Finanzas</span>
+          <div class="news-card-title">📊 Economía & Mercados</div>
+          <div class="news-card-desc">Indicadores cambiarios, tasa del dólar, negocios y economía local.</div>
+        </div>
+        <span style="font-size:13px; font-weight:700; color:#38BDF8;">Acceder Sección ➔</span>
+      </div>
+    </a>
+
+    <a href="https://www.espn.com.do/" target="_blank" rel="noopener" class="news-card">
+      <div class="thumb-wrap"><img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=600&q=80" alt="Deportes" class="card-thumb"></div>
+      <div class="card-body">
+        <div>
+          <span class="category-tag">Deportes</span>
+          <div class="news-card-title">⚽ Cobertura Deportiva</div>
+          <div class="news-card-desc">Resultados de béisbol, fútbol, baloncesto y torneos internacionales.</div>
+        </div>
+        <span style="font-size:13px; font-weight:700; color:#38BDF8;">Acceder Sección ➔</span>
+      </div>
+    </a>
+
+    <a href="https://www.nytimes.com/es/" target="_blank" rel="noopener" class="news-card">
+      <div class="thumb-wrap"><img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=600&q=80" alt="Mundo" class="card-thumb"></div>
+      <div class="card-body">
+        <div>
+          <span class="category-tag">Mundo</span>
+          <div class="news-card-title">🌍 Internacionales</div>
+          <div class="news-card-desc">Acontecimientos mundiales, geopolítica e información global destacada.</div>
+        </div>
+        <span style="font-size:13px; font-weight:700; color:#38BDF8;">Acceder Sección ➔</span>
+      </div>
+    </a>
+  </div>
+
+  <!-- HISTORIAS Y PROGRAMAS -->
+  <div class="section-header" id="seccion-historias">
+    <span class="icon-tag">🎤</span>
+    <h2>Espacios Especiales & Historias que Inspiran</h2>
+  </div>
+
+  <div class="stories-grid">
+    <div class="story-card">
+      <img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=800&q=80" alt="Cuéntame Tu Historia" class="story-img">
+      <div class="story-content">
+        <span class="story-tag">💖 SEGMENTO ESPECIAL</span>
+        <div class="story-title">Cuéntame Tu Historia</div>
+        <p class="story-body">
+          <strong>"Cuéntame Tu Historia"</strong> es el espacio donde las voces cobran vida, las emociones se sienten y los relatos dejan huella. A través de este segmento, damos visibilidad a historias auténticas que conmueven, inspiran y conectan corazones. (by JUAN SEBALLO) 💖🌎
+        </p>
+        <p class="story-body">
+          🎬 Tu historia merece ser escuchada. Escríbenos, cuéntanos y deja que el mundo conozca tu verdad. ¡Juntos hacemos de cada historia un legado! 📝✨
+        </p>
+        <a href="https://www.instagram.com/seballoproductions" target="_blank" rel="noopener" class="btn-extra btn-extra-accent" style="width: 100%; text-align: center; justify-content: center; margin-top: 10px;">
+          📩 ¡Envíanos Tu Historia Ahora! ➔
+        </a>
+      </div>
+    </div>
+
+    <div class="story-card">
+      <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80" alt="Del Conuco a la Ciudad" class="story-img">
+      <div class="story-content">
+        <span class="story-tag">📖✨ G&S RADIO TV 🎙️💫</span>
+        <div class="story-title">Del Conuco a la Ciudad</div>
+        <p class="story-body">
+          Todos tenemos una historia que merece ser contada… ¡Y en <strong>G&S RADIO TV</strong> queremos escuchar la tuya! 🎤❤️
+        </p>
+        <ul class="story-list">
+          <li>🔹 ¿Viviste una experiencia que marcó tu vida?</li>
+          <li>🔹 ¿Tienes un testimonio inspirador que pueda motivar a otros?</li>
+          <li>🔹 ¿Quieres compartir momentos únicos llenos de emoción y aprendizaje?</li>
+        </ul>
+        <p class="story-body">
+          📺🎧 <strong>"Del Conuco a la Ciudad"</strong> es el espacio donde las voces cobran vida, las emociones se sienten y los relatos dejan huella. 💖🌎
+        </p>
+        <div class="story-hashtag">
+          #DelConucoALaCiudad #GSRadioTV #HistoriasQueInspiran 📲🚀
+        </div>
+        <a href="https://www.youtube.com/watch?v=r3xVj7n75Dc&t=1s" target="_blank" rel="noopener" class="btn-extra" style="width: 100%; text-align: center; justify-content: center; margin-top: 10px;">
+          🎙️ Únete a la Conversación ➔
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- TECNOLOGIA -->
+  <div class="section-header">
+    <span class="icon-tag">💻</span>
+    <h2>Tecnología, Innovación & Futuro</h2>
+  </div>
+
+  <div class="tech-grid">
+    <div class="tech-card">
+      <div class="thumb-wrap"><img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80" alt="IA" class="card-thumb"></div>
+      <div class="tech-body">
+        <div>
+          <span class="tech-tag">Inteligencia Artificial</span>
+          <div class="tech-title">Avances en Modelos de Lenguaje & Automatización</div>
+          <p class="tech-desc">Descubre cómo las herramientas de IA están transformando la creación de portales web y la producción multimedia.</p>
+        </div>
+        <a href="https://www.ey.com/es_es/the-cfo-agenda/la-revolucion-pensamiento-digital-la-evolucion-inteligencia-artifical-los-modelos-lenguaje" target="_blank" rel="noopener" class="btn-extra" style="width: 100%; text-align: center; justify-content: center;">Leer Tecnología ➔</a>
+      </div>
+    </div>
+
+    <div class="tech-card">
+      <div class="thumb-wrap"><img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80" alt="Ciberseguridad" class="card-thumb"></div>
+      <div class="tech-body">
+        <div>
+          <span class="tech-tag">Ciberseguridad</span>
+          <div class="tech-title">Protección Digital & Redes de Alta Velocidad</div>
+          <p class="tech-desc">Estrategias y recomendaciones para proteger tus cuentas, plataformas de streaming y sitios web corporativos.</p>
+        </div>
+        <a href="https://www.fortinet.com/lat/resources/cyberglossary/what-is-network-security" target="_blank" rel="noopener" class="btn-extra" style="width: 100%; text-align: center; justify-content: center;">Leer Mas ➔</a>
+      </div>
+    </div>
+
+    <div class="tech-card">
+      <div class="thumb-wrap"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80" alt="Desarrollo Web" class="card-thumb"></div>
+      <div class="tech-body">
+        <div>
+          <span class="tech-tag">Desarrollo Web</span>
+          <div class="tech-title">Diseño Responsivo e Integración HTML5</div>
+          <p class="tech-desc">Optimización de códigos modernos para plataformas como Google Sites, logrando diseños ultra eficientes.</p>
+        </div>
+        <a href="https://cipsa.net/html5-responsive-design-clave-en-2026-para-web-designers/" target="_blank" rel="noopener" class="btn-extra" style="width: 100%; text-align: center; justify-content: center;">Explorar ➔</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FRASES CRISTIANAS -->
+  <div class="section-header" id="seccion-fe">
+    <span class="icon-tag">📖</span>
+    <h2>Reflexiones de Fe & Palabras de Bendición</h2>
+  </div>
+
+  <div class="faith-grid">
+    <div class="faith-card">
+      <img src="https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=600&q=80" alt="Fe 1" class="card-thumb">
+      <div class="faith-body">
+        <p class="faith-quote">"Todo lo puedo en Cristo que me fortalece. No te rindas frente a las dificultades, Dios tiene el control de tus pasos."</p>
+        <div class="faith-verse">Filipenses 4:13</div>
+      </div>
+    </div>
+
+    <div class="faith-card">
+      <img src="https://images.unsplash.com/photo-1470240731273-7821a6eeb6bd?auto=format&fit=crop&w=600&q=80" alt="Fe 2" class="card-thumb">
+      <div class="faith-body">
+        <p class="faith-quote">"Porque yo sé los pensamientos que tengo acerca de vosotros, dice el Señor, pensamientos de paz, y no de mal, para daros el fin que esperáis."</p>
+        <div class="faith-verse">Jeremías 29:11</div>
+      </div>
+    </div>
+
+    <div class="faith-card">
+      <img src="https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=600&q=80" alt="Fe 3" class="card-thumb">
+      <div class="faith-body">
+        <p class="faith-quote">"Jehová es mi pastor; nada me faltará. En lugares de delicados pastos me hará descansar; junto a aguas de reposo me pastoreará."</p>
+        <div class="faith-verse">Salmos 23:1-2</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TV EN VIVO -->
+  <div class="section-header" id="seccion-tv">
+    <span class="icon-tag">📺</span>
+    <h2>Televisión & Canales de RD en Vivo</h2>
+  </div>
+
+  <div class="tv-grid">
+    <div class="tv-card">
+      <img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&fit=crop&w=600&q=80" alt="Canal 5" class="card-thumb">
+      <div class="tv-body">
+        <div>
+          <span class="live-label"><span class="status-dot"></span> EN VIVO</span>
+          <div style="font-family:var(--font-display); font-size:18px; font-weight:700; color:#FFF; margin-top:8px;">Telemicro Canal 5</div>
+          <div style="font-size:13px; color:var(--text-muted); margin-top:5px;">Noticieros, eventos y entretenimiento en vivo.</div>
+        </div>
+        <a href="https://m.telemicro.com.do/digital-15/" target="_blank" rel="noopener" class="btn-play">▶ Ver Canal 5</a>
+      </div>
+    </div>
+
+    <div class="tv-card">
+      <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80" alt="Canal 9" class="card-thumb">
+      <div class="tv-body">
+        <div>
+          <span class="live-label"><span class="status-dot"></span> EN VIVO</span>
+          <div style="font-family:var(--font-display); font-size:18px; font-weight:700; color:#FFF; margin-top:8px;">Color Visión Canal 9</div>
+          <div style="font-size:13px; color:var(--text-muted); margin-top:5px;">Transmisión estelar de noticias y opinión.</div>
+        </div>
+        <a href="https://colorvision.com.do/en-vivo/" target="_blank" rel="noopener" class="btn-play">▶ Ver Canal 9</a>
+      </div>
+    </div>
+
+    <div class="tv-card">
+      <img src="https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=600&q=80" alt="Canal 37" class="card-thumb">
+      <div class="tv-body">
+        <div>
+          <span class="live-label"><span class="status-dot"></span> EN VIVO</span>
+          <div style="font-family:var(--font-display); font-size:18px; font-weight:700; color:#FFF; margin-top:8px;">CDN Canal 37</div>
+          <div style="font-size:13px; color:var(--text-muted); margin-top:5px;">Noticias 24/7 de República Dominicana.</div>
+        </div>
+        <a href="https://cdn.com.do/envivo/" target="_blank" rel="noopener" class="btn-play">▶ Ver CDN 37</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- REDES SOCIALES -->
+  <div class="section-header">
+    <span class="icon-tag">📡</span>
+    <h2>Plataformas & Redes Oficiales (Ecosistema Digital Completo)</h2>
+  </div>
+
+  <div class="social-section">
+    <div class="social-box">
+      <div class="social-box-title">
+        <span>📻 G&S Radio TV</span>
+        <span style="font-size: 11px; color: var(--accent); font-weight: 700;">ESTACIÓN</span>
+      </div>
+      <div class="social-links">
+        <a href="https://www.youtube.com/@gysradiotv2027" target="_blank" rel="noopener" class="s-btn s-yt"><span>YouTube Channel</span> ➔</a>
+        <a href="https://www.facebook.com/people/G-S-Radiotv/100064028111066/" target="_blank" rel="noopener" class="s-btn s-fb"><span>Facebook Estación</span> ➔</a>
+        <a href="https://www.instagram.com/seballoproductions" target="_blank" rel="noopener" class="s-btn s-ig"><span>Instagram Oficial</span> ➔</a>
+        <a href="https://www.tiktok.com" target="_blank" rel="noopener" class="s-btn s-tk"><span>TikTok Oficial</span> ➔</a>
+        <a href="https://twitter.com" target="_blank" rel="noopener" class="s-btn s-tw"><span>Twitter / X</span> ➔</a>
+        <a href="https://www.snapchat.com" target="_blank" rel="noopener" class="s-btn s-sc"><span>Snapchat</span> ➔</a>
+      </div>
+    </div>
+
+    <div class="social-box">
+      <div class="social-box-title">
+        <span>🎬 Seballo Productions</span>
+        <span style="font-size: 11px; color: #38BDF8; font-weight: 700;">PRODUCTORA</span>
+      </div>
+      <div class="social-links">
+        <a href="https://www.youtube.com/playlist?list=PLLBsNzaNrsVZ49NeYb4ottyH5VhvG6xtK" target="_blank" rel="noopener" class="s-btn s-yt"><span>YouTube Playlist</span> ➔</a>
+        <a href="https://www.facebook.com/p/SeballoProductions-100093354763635/" target="_blank" rel="noopener" class="s-btn s-fb"><span>Facebook Página</span> ➔</a>
+        <a href="https://www.instagram.com/seballoproductions" target="_blank" rel="noopener" class="s-btn s-ig"><span>Instagram Producciones</span> ➔</a>
+        <a href="https://www.tiktok.com" target="_blank" rel="noopener" class="s-btn s-tk"><span>TikTok Producciones</span> ➔</a>
+        <a href="https://twitter.com" target="_blank" rel="noopener" class="s-btn s-tw"><span>Twitter / X News</span> ➔</a>
+        <a href="https://www.snapchat.com" target="_blank" rel="noopener" class="s-btn s-sc"><span>Snapchat Stories</span> ➔</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIE DE PÁGINA: DERECHOS Y COPYRIGHT -->
+  <div class="portal-footer">
+    <div class="foot-brand">SEBALLO <span>PORTAL DIGITAL</span></div>
+
+    <nav class="foot-links" aria-label="Pie de página">
+      <a href="#carousel">Galería</a>
+      <a href="#seccion-noticias">Noticias</a>
+      <a href="#seccion-historias">Historias</a>
+      <a href="#seccion-fe">Fe</a>
+      <a href="#seccion-tv">TV en Vivo</a>
+    </nav>
+
+    <div class="foot-social">
+      <a href="https://www.youtube.com/@gysradiotv2027" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.instagram.com/seballoproductions" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/p/SeballoProductions-100093354763635/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://wa.me/18094972320" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+
+    <p>© Portal Seballo | Medios Digitales, Tecnología & Entretenimiento. Todos los derechos reservados.</p>
+    <p class="foot-legal">© <span id="foot-year">2026</span> Seballo Productions &amp; G&amp;S Radio TV. Queda prohibida la reproducción total o parcial de los contenidos, marcas, audios, videos e imágenes de este portal sin autorización por escrito. Las noticias, canales de televisión, redes sociales y demás sitios enlazados pertenecen a sus respectivos propietarios.</p>
+
+    <a class="foot-top" href="#inicio">↑ Volver arriba</a>
+  </div>
+
+</div>
+
+<!-- Three.js (versión sin módulos, desde CDN) -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.157.0/build/three.min.js"></script>
+
+<script>
+  /* ---------- Reloj (hora de República Dominicana) ---------- */
+  function updateClock() {
+    const el = document.getElementById('clock-rd');
+    if (!el) return;
+    try {
+      el.textContent = new Date().toLocaleTimeString('es-DO', {
+        timeZone: 'America/Santo_Domingo', hour12: false,
+        hour: '2-digit', minute: '2-digit', second: '2-digit'
+      });
+    } catch (e) {
+      const n = new Date();
+      el.textContent = [n.getHours(), n.getMinutes(), n.getSeconds()]
+        .map(v => String(v).padStart(2, '0')).join(':');
+    }
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
+
+  /* ---------- Carrusel ---------- */
+  const IMAGE_DELAY = 6000;
+  const slides = Array.from(document.querySelectorAll('.carousel-slide'));
+  const viewport = document.getElementById('viewport');
+  const dotsBox = document.getElementById('dots');
+  const thumbsBox = document.getElementById('thumbs');
+  const progress = document.getElementById('progress');
+  const curNum = document.getElementById('cur-num');
+  const btnAuto = document.getElementById('btn-auto');
+  const btnFull = document.getElementById('btn-full');
+
+  let currentSlide = 0;
+  let playing = true;
+  let timer = null;
+  let started = 0;
+  let rafId = null;
+
+  document.getElementById('tot-num').textContent = slides.length;
+
+  // Fondo difuminado para las fotos + miniaturas + puntos
+  slides.forEach((slide, i) => {
+    const img = slide.querySelector('img');
+    if (img) {
+      const bd = slide.querySelector('.slide-backdrop');
+      if (bd) bd.style.backgroundImage = 'url("' + img.src + '")';
+    }
+
+    const dot = document.createElement('button');
+    dot.className = 'dot';
+    dot.type = 'button';
+    dot.setAttribute('aria-label', 'Ir a la diapositiva ' + (i + 1));
+    dot.addEventListener('click', () => { showSlide(i); restartAuto(); });
+    dotsBox.appendChild(dot);
+
+    const th = document.createElement('button');
+    th.className = 'thumb';
+    th.type = 'button';
+    th.setAttribute('aria-label', 'Ver diapositiva ' + (i + 1));
+    if (img) {
+      th.innerHTML = '<img src="' + img.src + '" alt="" loading="lazy">';
+    } else {
+      th.innerHTML = '<div class="thumb-icon">' + (slide.dataset.thumb || '▶') + '</div>';
+    }
+    th.insertAdjacentHTML('beforeend', '<span class="thumb-num">' + (i + 1) + '</span>');
+    th.addEventListener('click', () => { showSlide(i); restartAuto(); });
+    thumbsBox.appendChild(th);
+  });
+
+  const dots = Array.from(dotsBox.children);
+  const thumbs = Array.from(thumbsBox.children);
+
+  // Los videos/reel solo cargan cuando se ven (y se detienen al salir)
+  function loadFrame(slide) {
+    const f = slide.querySelector('iframe');
+    if (f && !f.getAttribute('src') && f.dataset.src) f.setAttribute('src', f.dataset.src);
+  }
+  function unloadFrame(slide) {
+    const f = slide.querySelector('iframe');
+    if (f && f.getAttribute('src')) f.removeAttribute('src');
+  }
+
+  // Todos los videos guardan su dirección en data-src: así vuelven a cargar bien al regresar a ellos,
+  // y cada video de Drive tiene su botón "Abrir en ventana nueva".
+  slides.forEach((s, i) => {
+    const f = s.querySelector('iframe');
+    if (!f) return;
+    const src = f.getAttribute('src');
+    if (src && !f.dataset.src) f.dataset.src = src;
+    if (!s.dataset.open && f.dataset.src && f.dataset.src.indexOf('drive.google.com/file/') !== -1) {
+      s.dataset.open = f.dataset.src.replace('/preview', '/view');
+    }
+    if (i > 0) unloadFrame(s);
+  });
+
+  function showSlide(index) {
+    slides[currentSlide].classList.remove('active');
+    unloadFrame(slides[currentSlide]);
+    dots[currentSlide].classList.remove('active');
+    thumbs[currentSlide].classList.remove('active');
+
+    currentSlide = (index + slides.length) % slides.length;
+
+    const s = slides[currentSlide];
+    s.classList.add('active');
+    loadFrame(s);
+    dots[currentSlide].classList.add('active');
+    thumbs[currentSlide].classList.add('active');
+    curNum.textContent = currentSlide + 1;
+    const help = document.getElementById('video-help');
+    if (s.dataset.open) {
+      document.getElementById('video-open').href = s.dataset.open;
+      help.classList.add('show');
+    } else {
+      help.classList.remove('show');
+    }
+
+    // Centrar miniatura activa sin mover la página
+    const t = thumbs[currentSlide];
+    thumbsBox.scrollTo({ left: t.offsetLeft - thumbsBox.clientWidth / 2 + t.clientWidth / 2, behavior: 'smooth' });
+  }
+
+  function moveSlide(step) {
+    showSlide(currentSlide + step);
+    restartAuto();
+  }
+
+  // Autoplay: solo avanza solo en fotos. En videos espera a que el usuario decida.
+  function isMediaSlide() {
+    return slides[currentSlide].dataset.type !== 'image';
+  }
+
+  function stopAuto() {
+    clearTimeout(timer);
+    cancelAnimationFrame(rafId);
+    progress.style.width = '0';
+  }
+
+  function restartAuto() {
+    stopAuto();
+    if (!playing || isMediaSlide()) return;
+    started = performance.now();
+    timer = setTimeout(() => { showSlide(currentSlide + 1); restartAuto(); }, IMAGE_DELAY);
+    const tick = (now) => {
+      progress.style.width = Math.min(100, ((now - started) / IMAGE_DELAY) * 100) + '%';
+      rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+  }
+
+  btnAuto.addEventListener('click', () => {
+    playing = !playing;
+    btnAuto.textContent = playing ? '⏸ Pausar' : '▶ Reanudar';
+    btnAuto.setAttribute('aria-pressed', String(playing));
+    restartAuto();
+  });
+
+  btnFull.addEventListener('click', () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (viewport.requestFullscreen) viewport.requestFullscreen();
+  });
+
+  // Pausa al pasar el mouse sobre fotos
+  viewport.addEventListener('mouseenter', () => { if (!isMediaSlide()) stopAuto(); });
+  viewport.addEventListener('mouseleave', restartAuto);
+
+  // Teclado
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') moveSlide(-1);
+    if (e.key === 'ArrowRight') moveSlide(1);
+  });
+
+  // Deslizar con el dedo
+  let touchX = null;
+  viewport.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  viewport.addEventListener('touchend', (e) => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 50) moveSlide(dx < 0 ? 1 : -1);
+    touchX = null;
+  }, { passive: true });
+
+  // Estado inicial
+  dots[0].classList.add('active');
+  thumbs[0].classList.add('active');
+  loadFrame(slides[0]);
+  (function(){
+    const first = slides[0];
+    if (first.dataset.open) {
+      document.getElementById('video-open').href = first.dataset.open;
+      document.getElementById('video-help').classList.add('show');
+    }
+  })();
+  restartAuto();
+
+  /* ---------- Año del copyright ---------- */
+  (function () {
+    const y = document.getElementById('foot-year');
+    if (y) y.textContent = new Date().getFullYear();
+  })();
+
+  /* ---------- Entrada suave al hacer scroll ---------- */
+  (function () {
+    const sel = '.section-header, .weather-card, .carousel-section-container, .news-card, .story-card, .tech-card, .faith-card, .tv-card, .social-box';
+    const els = Array.from(document.querySelectorAll(sel));
+    if (!('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.08 });
+    els.forEach((el, i) => {
+      el.style.setProperty('--d', ((i % 4) * 0.07) + 's');
+      el.classList.add('rv');
+      io.observe(el);
+    });
+  })();
+</script>
+
+<script>
+  /* ---------- Escena 3D de la portada (Three.js): se mueve y responde al mouse/dedo ---------- */
+  (function () {
+    const box = document.getElementById('hero3d');
+    const host = document.getElementById('main-header');
+    if (!box || !host) return;
+    if (typeof THREE === 'undefined') { box.remove(); return; }
+
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
+    } catch (e) { box.remove(); return; }
+
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setClearColor(0x000000, 0);
+    box.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
+    camera.position.set(0, 0, 7);
+
+    // Objeto principal: nudo de toroide + núcleo (geometrías básicas, muy ligeras)
+    const hero = new THREE.Group();
+    const knot = new THREE.Mesh(
+      new THREE.TorusKnotGeometry(1.25, 0.34, 120, 16),
+      new THREE.MeshBasicMaterial({ color: 0xFF4D5A, wireframe: true, transparent: true, opacity: 0.55 })
+    );
+    const core = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(0.7, 1),
+      new THREE.MeshBasicMaterial({ color: 0x38BDF8, wireframe: true, transparent: true, opacity: 0.8 })
+    );
+    hero.add(knot, core);
+    scene.add(hero);
+
+    // Partículas con los colores del portal
+    const N = 600;
+    const pos = new Float32Array(N * 3);
+    const col = new Float32Array(N * 3);
+    const palette = [[0.114, 0.42, 0.91], [1, 0.3, 0.35], [1, 0.72, 0.01], [0.22, 0.74, 0.97]].map((c) => c);
+    for (let i = 0; i < N; i++) {
+      pos[i * 3]     = (Math.random() - 0.5) * 18;
+      pos[i * 3 + 1] = (Math.random() - 0.5) * 8;
+      pos[i * 3 + 2] = (Math.random() - 0.5) * 8;
+      const c = palette[(Math.random() * palette.length) | 0];
+      col[i * 3] = c[0]; col[i * 3 + 1] = c[1]; col[i * 3 + 2] = c[2];
+    }
+    const pg = new THREE.BufferGeometry();
+    pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    pg.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const points = new THREE.Points(pg, new THREE.PointsMaterial({
+      size: 0.05, vertexColors: true, transparent: true, opacity: 0.8, sizeAttenuation: true
+    }));
+    scene.add(points);
+
+    // Medidas y posición según el ancho (a la derecha en pantallas grandes, centrado en celular)
+    function resize() {
+      const w = Math.max(box.clientWidth, 1), h = Math.max(box.clientHeight, 1);
+      renderer.setSize(w, h);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      const wide = w > 760;
+      hero.position.x = wide ? 3.3 : 0;
+      hero.scale.setScalar(wide ? 1 : 0.8);
+    }
+    resize();
+    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(box);
+    else window.addEventListener('resize', resize);
+
+    // Respuesta al mouse / dedo (sin bloquear el scroll ni los botones)
+    let mx = 0, my = 0, pulse = 0;
+    host.addEventListener('pointermove', (e) => {
+      const r = host.getBoundingClientRect();
+      mx = ((e.clientX - r.left) / r.width) * 2 - 1;
+      my = -(((e.clientY - r.top) / r.height) * 2 - 1);
+    });
+    host.addEventListener('pointerleave', () => { mx = 0; my = 0; });
+    host.addEventListener('pointerdown', () => { pulse = 1; });
+
+    let t = 0, tx = 0, ty = 0, visible = true, raf = 0;
+    function frame() {
+      if (!reduce) t += 0.01;
+      pulse *= 0.92;
+      knot.rotation.x = t * 0.5 + ty * 0.8;
+      knot.rotation.y = t * 0.7 + tx * 0.8;
+      core.rotation.x = -t * 0.9;
+      core.rotation.y = -t * 0.6;
+      hero.scale.setScalar((box.clientWidth > 760 ? 1 : 0.8) * (1 + pulse * 0.18));
+      points.rotation.y = t * 0.08;
+      points.rotation.x = Math.sin(t * 0.3) * 0.06;
+
+      tx += (mx - tx) * 0.06;
+      ty += (my - ty) * 0.06;
+      camera.position.x = tx * 0.9;
+      camera.position.y = ty * 0.5;
+      camera.lookAt(0, 0, 0);
+      renderer.render(scene, camera);
+    }
+    function loop() {
+      raf = 0;
+      if (!visible || document.hidden) return;
+      frame();
+      if (!reduce) raf = requestAnimationFrame(loop);
+    }
+    function start() { if (!raf) raf = requestAnimationFrame(loop); }
+
+    // Solo anima cuando la portada está a la vista
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((en) => { visible = en[0].isIntersecting; if (visible) start(); }).observe(host);
+    }
+    document.addEventListener('visibilitychange', start);
+    start();
+  })();
+</script>
+
+</body>
+</html>

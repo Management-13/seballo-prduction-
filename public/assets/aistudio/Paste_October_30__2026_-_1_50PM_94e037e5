@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Seballo Música — Directorio Profesional de Artistas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #1D6BE8;
+      --accent: #FF4D5A;
+      --accent-deep: #D62839;
+      --gold: #FFB703;
+      --sky: #38BDF8;
+      --bg: #060A14;
+      --card: #101929;
+      --card-2: #15203A;
+      --card-hover: #1A2848;
+      --text: #FFFFFF;
+      --text-soft: #CBD5E1;
+      --text-muted: #94A3B8;
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(255, 255, 255, 0.18);
+      --font-display: 'Sora', 'Segoe UI', Arial, sans-serif;
+      --font-body: 'Inter', 'Segoe UI', Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text);
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 520px at 6% -8%, rgba(29,107,232,0.28), transparent 60%),
+        radial-gradient(800px 520px at 100% 6%, rgba(255,77,90,0.16), transparent 60%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .catalog-container {
+      width: 100%;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 20px 20px 50px;
+    }
+
+    /* ============ HERO ============ */
+    .header-title {
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      border-radius: 28px;
+      border: 1px solid var(--line-strong);
+      padding: clamp(28px, 5vw, 60px) clamp(18px, 4vw, 48px);
+      background:
+        linear-gradient(135deg, rgba(29,107,232,0.30) 0%, rgba(255,77,90,0.16) 70%),
+        var(--card);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.55);
+      margin-bottom: 22px;
+    }
+
+    .header-title::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--gold), var(--primary));
+    }
+
+    .header-title::after {
+      content: "";
+      position: absolute;
+      right: -110px; top: -110px;
+      width: 340px; height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,77,90,0.35), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner { position: relative; z-index: 1; }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,183,3,0.12);
+      border: 1px solid rgba(255,183,3,0.45);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 8px 18px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .header-title h1 {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 5vw, 52px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .header-title h1 span {
+      background: linear-gradient(90deg, var(--gold), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .header-title p {
+      color: var(--text-soft);
+      font-size: clamp(14px, 1.7vw, 17px);
+      line-height: 1.7;
+      margin: 14px auto 0;
+      max-width: 62ch;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .stat {
+      min-width: 130px;
+      padding: 14px 22px;
+      border-radius: 16px;
+      background: rgba(6,10,20,0.55);
+      border: 1px solid var(--line-strong);
+    }
+
+    .stat b {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.1;
+    }
+
+    .stat span { font-size: 12px; color: var(--text-muted); font-weight: 600; letter-spacing: 0.04em; }
+
+    /* ============ BARRA DE HERRAMIENTAS ============ */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      margin: 0 -4px 30px;
+      padding: 14px 4px 12px;
+      background: linear-gradient(to bottom, var(--bg) 78%, transparent);
+    }
+
+    .search-box {
+      position: relative;
+      max-width: 760px;
+      margin: 0 auto 14px;
+    }
+
+    .search-box svg.s-ico {
+      position: absolute;
+      left: 20px; top: 50%;
+      transform: translateY(-50%);
+      width: 20px; height: 20px;
+      fill: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 17px 92px 17px 52px;
+      border-radius: 18px;
+      border: 1px solid var(--line-strong);
+      background: var(--card);
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 16px;
+      outline: none;
+      box-shadow: 0 12px 34px rgba(0,0,0,0.4);
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .search-box input::placeholder { color: var(--text-muted); }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(255,77,90,0.18), 0 12px 34px rgba(0,0,0,0.4);
+    }
+
+    .search-box .clear {
+      position: absolute;
+      right: 14px; top: 50%;
+      transform: translateY(-50%);
+      display: none;
+      border: none;
+      cursor: pointer;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+    }
+
+    .search-box .clear.show { display: block; }
+    .search-box .clear:hover { background: var(--accent); }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text-soft);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+    }
+
+    .chip:hover { background: var(--card-hover); color: #fff; transform: translateY(-2px); }
+
+    .chip.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(255,77,90,0.35);
+    }
+
+    .chip small { opacity: 0.7; font-weight: 600; margin-left: 4px; }
+
+    .alpha-index {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+    }
+
+    .alpha-index button {
+      min-width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 10px;
+      background: var(--card-2);
+      color: #fff;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .alpha-index button:hover { background: var(--primary); transform: translateY(-2px); }
+    .alpha-index button.active { background: linear-gradient(135deg, var(--gold), #FF8A3B); color: #1a1100; }
+
+    .result-line {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
+    .result-line b { color: #fff; }
+
+    /* ============ GENEROS ============ */
+    .genre-section { margin-bottom: 44px; }
+
+    .genre-title {
+      font-family: var(--font-display);
+      font-size: clamp(18px, 2.6vw, 25px);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+    }
+
+    .genre-title::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: -1px;
+      width: 90px; height: 3px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+    }
+
+    .genre-ico {
+      width: 46px; height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 23px;
+      background: rgba(29,107,232,0.25);
+      border: 1px solid rgba(56,189,248,0.28);
+    }
+
+    .genre-count {
+      margin-left: auto;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sky);
+      background: rgba(56,189,248,0.12);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .artists-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    /* ============ TARJETA DE ARTISTA ============ */
+    .artist-card {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      text-decoration: none;
+      color: #fff;
+      background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01)), var(--card);
+      border: 1px solid var(--line);
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s, background 0.3s;
+    }
+
+    .artist-card::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: linear-gradient(180deg, var(--g1), var(--g2));
+      opacity: 0.9;
+    }
+
+    .artist-card:hover, .artist-card:focus-visible {
+      transform: translateY(-5px);
+      border-color: color-mix(in srgb, var(--g1) 70%, transparent);
+      background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02)), var(--card-hover);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.5), 0 0 0 1px color-mix(in srgb, var(--g1) 35%, transparent);
+    }
+
+    .artist-avatar {
+      flex: 0 0 auto;
+      width: 54px; height: 54px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 17px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--g1), var(--g2));
+      box-shadow: 0 8px 20px color-mix(in srgb, var(--g1) 45%, transparent), inset 0 1px 0 rgba(255,255,255,0.3);
+      border: 2px solid rgba(255,255,255,0.22);
+    }
+
+    .artist-text { flex: 1; min-width: 0; display: block; }
+
+    .artist-name {
+      display: block;
+      font-weight: 700;
+      font-size: 15.5px;
+      line-height: 1.25;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .artist-tag {
+      margin-top: 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .artist-badge {
+      flex: 0 0 auto;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--sky);
+      background: rgba(6,10,20,0.7);
+      border: 1px solid rgba(56,189,248,0.25);
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    .play-ico {
+      flex: 0 0 auto;
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,0.07);
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .play-ico svg { width: 14px; height: 14px; fill: #fff; margin-left: 2px; }
+
+    .artist-card:hover .play-ico { background: linear-gradient(135deg, var(--g1), var(--g2)); transform: scale(1.1); }
+
+    .empty {
+      display: none;
+      text-align: center;
+      padding: 60px 20px;
+      border: 1px dashed var(--line-strong);
+      border-radius: 24px;
+      background: rgba(255,255,255,0.03);
+    }
+
+    .empty.show { display: block; }
+    .empty div { font-size: 46px; margin-bottom: 10px; }
+    .empty h3 { font-family: var(--font-display); font-size: 20px; margin-bottom: 6px; }
+    .empty p { color: var(--text-muted); font-size: 14px; }
+
+    .footer {
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* ============ ESCENA 3D (Three.js) EN LA PORTADA ============ */
+    .hero3d {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    .hero3d canvas { display: block; width: 100%; height: 100%; }
+
+    /* ============ PULIDO VISUAL ============ */
+    ::selection { background: var(--accent); color: #fff; }
+
+    body::-webkit-scrollbar { width: 11px; }
+    body::-webkit-scrollbar-track { background: var(--bg); }
+    body::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--accent), var(--primary)); border-radius: 10px; border: 2px solid var(--bg); }
+
+    .header-title h1 span {
+      background-size: 200% 100%;
+      animation: shimmerTxt 6s linear infinite;
+    }
+    @keyframes shimmerTxt { 0% { background-position: 0 0; } 100% { background-position: -200% 0; } }
+
+    .kicker { animation: kickerGlow 3s ease-in-out infinite; }
+    @keyframes kickerGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255,183,3,0); }
+      50% { box-shadow: 0 0 22px 0 rgba(255,183,3,0.28); }
+    }
+
+    .stat { transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s; }
+    .stat:hover { transform: translateY(-4px); border-color: rgba(255,183,3,0.5); box-shadow: 0 12px 28px rgba(0,0,0,0.4), 0 0 22px rgba(255,183,3,0.15); }
+
+    .artist-card::after {
+      content: "";
+      position: absolute;
+      top: 0; left: -70%;
+      width: 40%; height: 100%;
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,0.14), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.6s ease;
+      pointer-events: none;
+    }
+    .artist-card:hover::after { left: 130%; }
+
+    .genre-title { text-shadow: 0 0 22px rgba(56,189,248,0.22); }
+
+    /* Entrada de tarjetas solo al cargar la página (no al escribir en el buscador) */
+    .first .artist-card { animation: cardIn 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+    .first .artist-card:nth-child(2n) { animation-delay: 0.06s; }
+    .first .artist-card:nth-child(3n) { animation-delay: 0.12s; }
+    .first .artist-card:nth-child(4n) { animation-delay: 0.18s; }
+    @keyframes cardIn { from { opacity: 0; transform: translateY(22px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+    /* ============ PIE DE PÁGINA ============ */
+    .footer { padding: 34px 0 10px; }
+    .foot-brand {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      color: #FFF;
+      letter-spacing: -0.3px;
+      margin-bottom: 6px;
+    }
+    .foot-brand span {
+      background: linear-gradient(90deg, var(--gold), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .foot-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 8px; margin: 14px 0 0; }
+    .foot-row a, .foot-row button {
+      color: var(--text-muted);
+      background: none;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: color 0.25s, background 0.25s, border-color 0.25s;
+    }
+    .foot-row a:hover, .foot-row button:hover { color: #FFF; background: rgba(255,255,255,0.08); border-color: var(--line); }
+    .foot-row.social a { border-color: var(--line); }
+    .footer p { margin: 18px auto 0; max-width: 820px; }
+    .footer .foot-legal { font-size: 12px; opacity: 0.85; }
+    .foot-top {
+      display: inline-block;
+      margin-top: 20px;
+      color: #fff;
+      background: var(--accent);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 999px;
+      transition: transform 0.25s, background 0.25s;
+    }
+    .foot-top:hover { background: var(--accent-deep); transform: translateY(-2px); }
+
+    @media (max-width: 600px) {
+      .catalog-container { padding: 12px 12px 40px; }
+      .header-title { border-radius: 22px; }
+      .stat { min-width: 0; flex: 1 1 28%; padding: 12px 10px; }
+      .stat b { font-size: 22px; }
+      .artists-grid { grid-template-columns: 1fr; gap: 12px; }
+      .play-ico { display: none; }
+      .search-box input { padding: 15px 80px 15px 48px; font-size: 15px; }
+      .alpha-index button { min-width: 32px; height: 32px; }
+      .hero3d { opacity: 0.6; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="catalog-container" id="inicio">
+
+  <!-- HERO -->
+  <header class="header-title" id="hero">
+    <div class="hero3d" id="hero3d" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="kicker">🎵 Bienvenido a Seballo Música</div>
+      <h1>Directorio Profesional de <span>Artistas & Multimedios</span></h1>
+      <p>Explora la lista completa de tus artistas y agrupaciones favoritas con acceso directo en la plataforma</p>
+
+      <div class="stats" aria-label="Resumen del directorio">
+        <div class="stat"><b id="st-art">0</b><span>ARTISTAS</span></div>
+        <div class="stat"><b id="st-gen">0</b><span>GÉNEROS</span></div>
+        <div class="stat"><b id="st-cou">0</b><span>PAÍSES</span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BUSCADOR + FILTROS -->
+  <div class="toolbar">
+    <div class="search-box">
+      <svg class="s-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
+      <input type="text" id="searchInput" autocomplete="off" placeholder="Buscar artista en el directorio…" aria-label="Buscar artista">
+      <button class="clear" id="clearBtn" type="button">Limpiar</button>
+    </div>
+
+    <div class="chips" id="genreChips" role="group" aria-label="Filtrar por género"></div>
+    <div class="alpha-index" id="alpha" role="group" aria-label="Filtrar por letra"></div>
+    <div class="result-line" id="resultLine" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- LISTADO -->
+  <main id="catalog" class="first"></main>
+
+  <div class="empty" id="empty">
+    <div>🔎</div>
+    <h3>No encontramos ese artista</h3>
+    <p>Prueba con otro nombre, o pulsa “Limpiar” para ver el directorio completo.</p>
+  </div>
+
+  <!-- PIE DE PÁGINA: DERECHOS Y COPYRIGHT -->
+  <footer class="footer">
+    <div class="foot-brand">SEBALLO <span>MÚSICA</span></div>
+
+    <div class="foot-row" aria-label="Accesos rápidos">
+      <button type="button" id="fSearch">🔍 Buscar artista</button>
+      <button type="button" data-genre="urbano">🔥 Urbano</button>
+      <button type="button" data-genre="bachata">💃 Bachata</button>
+      <button type="button" data-genre="salsa">🎷 Salsa & Pop</button>
+      <button type="button" data-genre="all">🎶 Ver todos</button>
+    </div>
+
+    <div class="foot-row social" aria-label="Redes y contacto">
+      <a href="https://www.youtube.com/@gysradiotv2027" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.instagram.com/seballoproductions" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/p/SeballoProductions-100093354763635/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://sites.google.com/view/seballo/publicidad-noticias" target="_blank" rel="noopener">Publicidad y Noticias</a>
+      <a href="https://wa.me/18094972320" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+
+    <p>© Seballo Música · Directorio profesional de artistas & multimedios</p>
+    <p class="foot-legal">© <span id="foot-year">2026</span> Seballo Productions. Todos los derechos reservados. Queda prohibida la reproducción total o parcial de los contenidos, marcas, audios, videos e imágenes de este directorio sin autorización por escrito. Los nombres de artistas, agrupaciones, marcas y la plataforma externa enlazada pertenecen a sus respectivos titulares.</p>
+
+    <a class="foot-top" href="#inicio">↑ Volver arriba</a>
+  </footer>
+</div>
+
+<!-- Three.js (versión sin módulos, desde CDN) -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.157.0/build/three.min.js"></script>
+
+<script>
+  const LINK = 'https://www.ouvir-musica.com/web/enladisco.com/';
+
+  const GENRES = [
+    {
+      id: 'urbano', icon: '🔥', title: 'Urbano, Reggaeton & Trap',
+      artists: [
+        ['Anuel AA', 'PR'], ['Bad Bunny', 'PR'], ['Daddy Yankee', 'PR'], ['El Alfa', 'RD'], ['Feid', 'CO'],
+        ['Karol G', 'CO'], ['Myke Towers', 'PR'], ['Rauw Alejandro', 'PR'], ['Rochy RD', 'RD'], ['Ozuna', 'PR']
+      ]
+    },
+    {
+      id: 'bachata', icon: '💃', title: 'Bachata, Merengue & Tropical',
+      artists: [
+        ['Aventura', 'RD/USA'], ['Anthony Santos', 'RD'], ['Eddy Herrera', 'RD'], ['Elvis Crespo', 'PR'],
+        ['Fernando Villalona', 'RD'], ['Frank Reyes', 'RD'], ['Juan Luis Guerra', 'RD'], ['Hermanos Rosario', 'RD'],
+        ['Prince Royce', 'USA'], ['Romeo Santos', 'USA']
+      ]
+    },
+    {
+      id: 'salsa', icon: '🎷', title: 'Salsa, Pop & Baladas',
+      artists: [
+        ['Camilo', 'CO'], ['Gilberto Santa Rosa', 'PR'], ['Luis Fonsi', 'PR'], ['Marc Anthony', 'USA/PR'],
+        ['Natti Natasha', 'RD'], ['Ricardo Arjona', 'GT'], ['Rosalía', 'ES'], ['Shakira', 'CO'],
+        ['Víctor Manuelle', 'PR'], ['Yiyo Sarante', 'RD']
+      ]
+    }
+  ];
+
+  const FLAGS = { PR: '🇵🇷', RD: '🇩🇴', CO: '🇨🇴', USA: '🇺🇸', ES: '🇪🇸', GT: '🇬🇹' };
+  const PALETTE = [
+    ['#1D6BE8', '#38BDF8'], ['#FF4D5A', '#FF8A3B'], ['#8A3BFF', '#FF2D8A'], ['#00B894', '#38BDF8'],
+    ['#FFB703', '#FF4D5A'], ['#1D6BE8', '#8A3BFF'], ['#FF2D8A', '#FFB703'], ['#00A8FF', '#00E5A8']
+  ];
+
+  const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  function hash(str) {
+    let h = 0;
+    for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0;
+    return h;
+  }
+
+  function initials(name) {
+    const w = name.split(/\s+/).filter(Boolean);
+    return (w.length === 1 ? w[0].slice(0, 2) : w[0][0] + w[1][0]).toUpperCase();
+  }
+
+  function flags(code) {
+    return code.split('/').map(c => FLAGS[c] || '').join('');
+  }
+
+  /* ---- Estado ---- */
+  const state = { q: '', letter: '', genre: 'all' };
+
+  const catalog = document.getElementById('catalog');
+  const input = document.getElementById('searchInput');
+  const clearBtn = document.getElementById('clearBtn');
+  const genreChips = document.getElementById('genreChips');
+  const alpha = document.getElementById('alpha');
+  const resultLine = document.getElementById('resultLine');
+  const empty = document.getElementById('empty');
+
+  /* ---- Estadísticas ---- */
+  const all = GENRES.flatMap(g => g.artists.map(a => ({ name: a[0], code: a[1], genre: g.id })));
+  const countries = new Set(all.flatMap(a => a.code.split('/')));
+  document.getElementById('st-art').textContent = all.length;
+  document.getElementById('st-gen').textContent = GENRES.length;
+  document.getElementById('st-cou').textContent = countries.size;
+
+  /* ---- Chips de género ---- */
+  function buildGenreChips() {
+    genreChips.innerHTML = '';
+    const mk = (id, label, n) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (state.genre === id ? ' active' : '');
+      b.innerHTML = label + '<small>' + n + '</small>';
+      b.addEventListener('click', () => { state.genre = id; buildGenreChips(); render(); });
+      genreChips.appendChild(b);
+    };
+    mk('all', '🎶 Todos', all.length);
+    GENRES.forEach(g => mk(g.id, g.icon + ' ' + g.title.split(',')[0], g.artists.length));
+  }
+
+  /* ---- Índice A-Z (solo letras que existen) ---- */
+  function buildAlpha() {
+    alpha.innerHTML = '';
+    const letters = [...new Set(all.map(a => norm(a.name)[0].toUpperCase()))].sort();
+    const mk = (val, label) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = label;
+      b.className = state.letter === val ? 'active' : '';
+      b.setAttribute('aria-pressed', String(state.letter === val));
+      b.addEventListener('click', () => { state.letter = (state.letter === val ? '' : val); buildAlpha(); render(); });
+      alpha.appendChild(b);
+    };
+    const todos = document.createElement('button');
+    todos.type = 'button';
+    todos.textContent = 'A–Z';
+    todos.style.padding = '0 12px';
+    todos.className = state.letter === '' ? 'active' : '';
+    todos.addEventListener('click', () => { state.letter = ''; buildAlpha(); render(); });
+    alpha.appendChild(todos);
+    letters.forEach(l => mk(l, l));
+  }
+
+  /* ---- Render ---- */
+  function render() {
+    const q = norm(state.q);
+    let total = 0;
+    let html = '';
+
+    GENRES.forEach(g => {
+      if (state.genre !== 'all' && state.genre !== g.id) return;
+
+      const list = g.artists
+        .filter(a => !q || norm(a[0]).includes(q) || norm(a[1]).includes(q))
+        .filter(a => !state.letter || norm(a[0])[0].toUpperCase() === state.letter);
+
+      if (!list.length) return;
+      total += list.length;
+
+      html += '<section class="genre-section" id="sec-' + g.id + '">' +
+        '<h2 class="genre-title"><span class="genre-ico">' + g.icon + '</span>' + esc(g.title) +
+        '<span class="genre-count">' + list.length + ' artistas</span></h2>' +
+        '<div class="artists-grid">';
+
+      list.forEach(a => {
+        const [c1, c2] = PALETTE[hash(a[0]) % PALETTE.length];
+        html += '<a class="artist-card" href="' + LINK + '" target="_blank" rel="noopener" style="--g1:' + c1 + ';--g2:' + c2 + '">' +
+          '<span class="artist-avatar" aria-hidden="true">' + esc(initials(a[0])) + '</span>' +
+          '<span class="artist-text"><span class="artist-name">' + esc(a[0]) + '</span>' +
+          '<span class="artist-tag">' + flags(a[1]) + ' ' + esc(g.title.split(',')[0]) + '</span></span>' +
+          '<span class="artist-badge">' + esc(a[1]) + '</span>' +
+          '<span class="play-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>' +
+          '</a>';
+      });
+
+      html += '</div></section>';
+    });
+
+    catalog.innerHTML = html;
+    empty.classList.toggle('show', total === 0);
+    clearBtn.classList.toggle('show', !!(state.q || state.letter || state.genre !== 'all'));
+    resultLine.innerHTML = total === 0 ? '' : 'Mostrando <b>' + total + '</b> de ' + all.length + ' artistas';
+  }
+
+  input.addEventListener('input', () => { state.q = input.value; render(); });
+
+  clearBtn.addEventListener('click', () => {
+    state.q = ''; state.letter = ''; state.genre = 'all';
+    input.value = '';
+    buildGenreChips(); buildAlpha(); render();
+    input.focus();
+  });
+
+  // Atajo: "/" para buscar
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && document.activeElement !== input) { e.preventDefault(); input.focus(); }
+    if (e.key === 'Escape' && document.activeElement === input) { input.blur(); }
+  });
+
+  buildGenreChips();
+  buildAlpha();
+  render();
+
+  /* ---- Mejoras: entrada de tarjetas, contadores, pie de página ---- */
+  setTimeout(() => catalog.classList.remove('first'), 1500);
+
+  (function countUp() {
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+    [['st-art', all.length], ['st-gen', GENRES.length], ['st-cou', countries.size]].forEach(([id, target]) => {
+      const el = document.getElementById(id);
+      const t0 = performance.now(), dur = 1100;
+      el.textContent = '0';
+      (function step(now) {
+        const p = Math.min(1, (now - t0) / dur);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(step); else el.textContent = target;
+      })(t0);
+    });
+  })();
+
+  document.getElementById('foot-year').textContent = new Date().getFullYear();
+
+  // Accesos rápidos del pie: filtran por género y suben al listado
+  document.querySelectorAll('.footer [data-genre]').forEach((b) => {
+    b.addEventListener('click', () => {
+      state.genre = b.dataset.genre;
+      state.q = ''; state.letter = ''; input.value = '';
+      buildGenreChips(); buildAlpha(); render();
+      document.querySelector('.toolbar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+  document.getElementById('fSearch').addEventListener('click', () => {
+    document.querySelector('.toolbar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => input.focus({ preventScroll: true }), 450);
+  });
+</script>
+
+<script>
+  /* ---------- Escena 3D de la portada (Three.js): ecualizador circular que responde al mouse/dedo ---------- */
+  (function () {
+    const box = document.getElementById('hero3d');
+    const host = document.getElementById('hero');
+    if (!box || !host) return;
+    if (typeof THREE === 'undefined') { box.remove(); return; }
+
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
+    } catch (e) { box.remove(); return; }
+
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setClearColor(0x000000, 0);
+    box.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
+    camera.position.set(0, 0, 8);
+
+    // Anillo de barras (como un ecualizador) + aro de alambre
+    const tilt = new THREE.Group();     // inclinación según el mouse
+    const spin = new THREE.Group();     // giro continuo
+    tilt.add(spin);
+    scene.add(tilt);
+
+    const BARS = 40, R = 3.2;
+    const bars = [];
+    const barGeo = new THREE.BoxGeometry(0.11, 1, 0.11);
+    for (let i = 0; i < BARS; i++) {
+      const a = (i / BARS) * Math.PI * 2;
+      const color = new THREE.Color().setHSL(0.02 + (i / BARS) * 0.58, 0.9, 0.58); // rojo → dorado → azul
+      const m = new THREE.Mesh(barGeo, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.9 }));
+      m.position.set(Math.cos(a) * R, 0, Math.sin(a) * R);
+      m.rotation.y = -a;
+      spin.add(m);
+      bars.push({ m, a });
+    }
+
+    const ring = new THREE.Mesh(
+      new THREE.TorusGeometry(R - 0.45, 0.02, 8, 120),
+      new THREE.MeshBasicMaterial({ color: 0x38BDF8, transparent: true, opacity: 0.6 })
+    );
+    ring.rotation.x = Math.PI / 2;
+    spin.add(ring);
+
+    const core = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(0.8, 1),
+      new THREE.MeshBasicMaterial({ color: 0xFFB703, wireframe: true, transparent: true, opacity: 0.8 })
+    );
+    scene.add(core);
+
+    // Partículas
+    const N = 420;
+    const pos = new Float32Array(N * 3);
+    const col = new Float32Array(N * 3);
+    const palette = [[0.11, 0.42, 0.91], [1, 0.3, 0.35], [1, 0.72, 0.01], [0.22, 0.74, 0.97]];
+    for (let i = 0; i < N; i++) {
+      pos[i * 3]     = (Math.random() - 0.5) * 20;
+      pos[i * 3 + 1] = (Math.random() - 0.5) * 9;
+      pos[i * 3 + 2] = (Math.random() - 0.5) * 9;
+      const c = palette[(Math.random() * palette.length) | 0];
+      col[i * 3] = c[0]; col[i * 3 + 1] = c[1]; col[i * 3 + 2] = c[2];
+    }
+    const pg = new THREE.BufferGeometry();
+    pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    pg.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const points = new THREE.Points(pg, new THREE.PointsMaterial({
+      size: 0.05, vertexColors: true, transparent: true, opacity: 0.75, sizeAttenuation: true
+    }));
+    scene.add(points);
+
+    // Tamaño: el anillo siempre cabe en la portada (celular o computadora)
+    let baseScale = 1;
+    function resize() {
+      const w = Math.max(box.clientWidth, 1), h = Math.max(box.clientHeight, 1);
+      renderer.setSize(w, h);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      const visH = 2 * Math.tan((55 * Math.PI / 180) / 2) * 8;
+      const visW = visH * camera.aspect;
+      baseScale = Math.max(0.45, Math.min(1.15, (visW * 0.92) / (R * 2 + 1), (visH * 1.5) / (R * 2 + 1)));
+      tilt.scale.setScalar(baseScale);
+      core.scale.setScalar(baseScale);
+    }
+    resize();
+    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(box);
+    else window.addEventListener('resize', resize);
+
+    // Respuesta al mouse / dedo (sin bloquear el scroll ni los botones)
+    let mx = 0, my = 0, active = 0, pulse = 0;
+    host.addEventListener('pointermove', (e) => {
+      const r = host.getBoundingClientRect();
+      mx = ((e.clientX - r.left) / r.width) * 2 - 1;
+      my = -(((e.clientY - r.top) / r.height) * 2 - 1);
+      active = 1;
+    });
+    host.addEventListener('pointerleave', () => { mx = 0; my = 0; active = 0; });
+    host.addEventListener('pointerdown', () => { pulse = 1; });
+
+    let t = 0, tx = 0, ty = 0, visible = true, raf = 0;
+    function frame() {
+      if (!reduce) t += 0.012;
+      pulse *= 0.93;
+      tx += (mx - tx) * 0.06;
+      ty += (my - ty) * 0.06;
+
+      tilt.rotation.x = 1.05 - ty * 0.35;
+      tilt.rotation.z = tx * 0.25;
+      spin.rotation.y = t * 0.35;
+
+      const mouseAng = Math.atan2(-ty, tx);
+      for (let i = 0; i < bars.length; i++) {
+        const b = bars[i];
+        let d = Math.abs(((b.a + spin.rotation.y * -1) - mouseAng + Math.PI * 3) % (Math.PI * 2) - Math.PI);
+        const near = active ? Math.max(0, 1 - d / 0.9) : 0;
+        const h = 0.35 + 0.45 * (Math.sin(t * 2.4 + i * 0.55) + 1) + near * 1.1 + pulse * 1.4;
+        b.m.scale.y = h;
+      }
+
+      core.rotation.x = -t * 0.8;
+      core.rotation.y = t * 0.6;
+      core.scale.setScalar(baseScale * (1 + pulse * 0.25));
+      points.rotation.y = t * 0.06;
+
+      camera.position.x = tx * 0.8;
+      camera.position.y = ty * 0.4;
+      camera.lookAt(0, 0, 0);
+      renderer.render(scene, camera);
+    }
+    function loop() {
+      raf = 0;
+      if (!visible || document.hidden) return;
+      frame();
+      if (!reduce) raf = requestAnimationFrame(loop);
+    }
+    function start() { if (!raf) raf = requestAnimationFrame(loop); }
+
+    // Solo anima cuando la portada está a la vista
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((en) => { visible = en[0].isIntersecting; if (visible) start(); }).observe(host);
+    }
+    document.addEventListener('visibilitychange', start);
+    start();
+  })();
+</script>
+
+</body>
+</html>

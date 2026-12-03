@@ -1,0 +1,723 @@
+<style>
+html,body{margin:0;padding:0;width:100%;min-height:100%;background:#080d1c}
+.seballo-wrapper{--bg:#080d1c;--bg-rgb:8,13,28;--bg2:#0d1428;--panel:#141b35;--panel2:#182044;--line:rgba(255,255,255,.09);--text:#e8ecf8;--muted:#9aa3bd;--soft:#cdd3e6;--a1:#ff4d5e;--a1-rgb:255,77,94;--a1-ink:#fff;--a2:#2fd8f0;--a2-rgb:47,216,240;--a2-ink:#04202a;--a3:#f6e7a8;--a3-rgb:246,231,168;--green:#22c55e;--f-d:'Unbounded',sans-serif;--f-s:'Cinzel',serif;--f-b:'Inter',system-ui,sans-serif;--ls-d:-.01em;--r-xl:34px;--r-lg:26px;--r-md:18px;--title-grad:linear-gradient(100deg,#f6e7a8,#9ff3ff 35%,#ffd3e0 65%,#f6e7a8);--title-grad2:linear-gradient(100deg,#ff4d5e,#ff6fa3,#ff4d5e);--b1:rgba(34,197,160,.6);--b2:rgba(255,77,94,.5);--b3:rgba(47,216,240,.35);--blob-op:.55;--sh:rgba(0,0,0,.45);--w1:rgba(255,255,255,.05);--w2:rgba(255,255,255,.1);--w3:rgba(255,255,255,.22);--field-bg:rgba(5,9,20,.6);--player-bg:linear-gradient(160deg,#1b2447,#10172e);--screen-bg:#050914;--tag-ink:#c9f7d9;--ok:#7df0a8;--err:#ffb3bb;--t1:linear-gradient(180deg,#3d8bff,#1747c9);--t1e:#123a8f;--t2:linear-gradient(180deg,#ff9a4d,#f0561f);--t2e:#9a3410;--t3:linear-gradient(180deg,#2fc58f,#0f8f66);--t3e:#0b6b4a;--t4:linear-gradient(180deg,#e25bd0,#8a3df0);--t4e:#5b1a9a}
+.seballo-wrapper[data-theme=oro]{--bg:#0a0806;--bg-rgb:10,8,6;--bg2:#130e09;--panel:#1a140d;--panel2:#231b11;--line:rgba(240,205,130,.16);--text:#f5ecd9;--muted:#b3a58a;--soft:#e3d8c0;--a1:#d4a64a;--a1-rgb:212,166,74;--a1-ink:#1a1206;--a2:#f0d28a;--a2-rgb:240,210,138;--a2-ink:#1a1206;--a3:#fff1c9;--a3-rgb:255,241,201;--f-d:'Cinzel',serif;--ls-d:.03em;--r-xl:30px;--r-lg:22px;--r-md:16px;--title-grad:linear-gradient(100deg,#fff1c9,#e0b25a 35%,#fff1c9 65%,#c8923a 85%,#fff1c9);--title-grad2:linear-gradient(100deg,#e0b25a,#fff1c9,#e0b25a);--b1:rgba(212,166,74,.5);--b2:rgba(150,90,30,.5);--b3:rgba(240,210,138,.3);--blob-op:.45;--player-bg:linear-gradient(160deg,#2a2013,#120d07);--screen-bg:#070503;--t1:linear-gradient(180deg,#d9ae55,#9a6c1c);--t1e:#5e4010;--t2:linear-gradient(180deg,#e6c06a,#a77820);--t2e:#66470f;--t3:linear-gradient(180deg,#c99a3a,#86581a);--t3e:#523409;--t4:linear-gradient(180deg,#f0d28a,#b98a2c);--t4e:#6f4d10}
+.seballo-wrapper[data-theme=caribe]{--bg:#04222b;--bg-rgb:4,34,43;--bg2:#063340;--panel:#0b3d4b;--panel2:#0f4a5a;--line:rgba(255,255,255,.13);--text:#effcf9;--muted:#8fc4c4;--soft:#d3efeb;--a1:#ff6b4a;--a1-rgb:255,107,74;--a2:#ffd23f;--a2-rgb:255,210,63;--a2-ink:#2b1d00;--a3:#7ff5d8;--a3-rgb:127,245,216;--f-d:'Syne',sans-serif;--f-s:'Syne',sans-serif;--ls-d:-.02em;--r-xl:42px;--r-lg:30px;--r-md:22px;--title-grad:linear-gradient(100deg,#ffd23f,#7ff5d8 40%,#ff9d7a 70%,#ffd23f);--title-grad2:linear-gradient(100deg,#ff6b4a,#ffd23f,#ff6b4a);--b1:rgba(255,210,63,.45);--b2:rgba(255,107,74,.5);--b3:rgba(127,245,216,.4);--blob-op:.5;--player-bg:linear-gradient(160deg,#0f4f5f,#062a35);--screen-bg:#031a21}
+.seballo-wrapper[data-theme=claro]{--bg:#f4f7fc;--bg-rgb:244,247,252;--bg2:#e8eef9;--panel:#fff;--panel2:#fff;--line:rgba(16,26,51,.11);--text:#101a33;--muted:#5b6683;--soft:#34405f;--a1:#e8334a;--a1-rgb:232,51,74;--a2:#1f6bff;--a2-rgb:31,107,255;--a2-ink:#fff;--a3:#f2a900;--a3-rgb:242,169,0;--f-d:'Bricolage Grotesque',sans-serif;--f-s:'Bricolage Grotesque',sans-serif;--ls-d:-.02em;--r-xl:36px;--title-grad:linear-gradient(100deg,#101a33,#1f6bff 40%,#e8334a 70%,#101a33);--title-grad2:linear-gradient(100deg,#e8334a,#ff7a45,#e8334a);--b1:rgba(31,107,255,.35);--b2:rgba(232,51,74,.3);--b3:rgba(242,169,0,.3);--blob-op:.5;--sh:rgba(16,26,51,.16);--w1:rgba(16,26,51,.05);--w2:rgba(16,26,51,.09);--w3:rgba(16,26,51,.18);--field-bg:#f4f7fc;--player-bg:linear-gradient(160deg,#16224a,#0b1230);--screen-bg:#060a1c;--tag-ink:#0b6b34;--ok:#0b7a3a;--err:#b4182d}
+.seballo-wrapper{box-sizing:border-box;margin:0;font-family:var(--f-b);background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased;width:100%;min-height:100vh;overflow-x:hidden;transition:background .5s,color .5s}
+.seballo-wrapper *{box-sizing:border-box}
+.seballo-wrapper a{color:inherit;text-decoration:none}
+.seballo-wrapper :focus-visible{outline:3px solid var(--a2);outline-offset:3px}
+.rv{opacity:0}.rv.in{opacity:1;animation:rvIn .8s cubic-bezier(.2,.7,.2,1) var(--d,0s) backwards}
+@keyframes rvIn{from{opacity:0;transform:translateY(34px) scale(.98)}to{opacity:1;transform:none}}
+.pw.rv.in{animation:rvIn .8s var(--d,0s) backwards,hover 6s ease-in-out 1s infinite}
+@keyframes hover{50%{transform:translateY(-10px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+@keyframes shimmer{to{background-position:-220% 0}}
+/* NAV */
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:0 24px;background:rgba(var(--bg-rgb),.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{font-family:var(--f-d);font-weight:700;font-size:15px;line-height:1.25;letter-spacing:.04em;padding:14px 0;flex:none}
+.brand span{display:block;color:var(--a1)}
+.menu{display:flex;align-items:center;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.menu::-webkit-scrollbar{display:none}
+.menu a{font-size:14px;color:var(--muted);white-space:nowrap;padding:9px 14px;border-radius:999px;transition:.25s}
+.menu a:hover{color:var(--text);background:var(--w2)}
+.cta-nav{flex:none;background:var(--a1);color:var(--a1-ink)!important;font-weight:600;font-size:14px;padding:13px 24px;border-radius:999px;animation:ctaPulse 2.6s infinite;transition:transform .25s}
+.cta-nav:hover{transform:translateY(-2px) scale(1.04)}
+@keyframes ctaPulse{0%,100%{box-shadow:0 8px 24px rgba(var(--a1-rgb),.35),0 0 0 0 rgba(var(--a1-rgb),.45)}50%{box-shadow:0 8px 24px rgba(var(--a1-rgb),.35),0 0 0 12px rgba(var(--a1-rgb),0)}}
+@media(max-width:1000px){.nav{gap:14px;padding:0 16px}.menu{display:none}.cta-nav{margin-left:auto}}
+/* TEMAS (selector) */
+.themes{display:flex;gap:6px;flex:none}
+.themes button{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer;transition:transform .25s}
+.themes button:hover{transform:scale(1.15)}
+.themes button.on{border-color:var(--text);box-shadow:0 0 0 3px rgba(var(--a2-rgb),.4)}
+/* TITULOS / BOTONES */
+.titulo{font-family:var(--f-d);font-weight:700;letter-spacing:var(--ls-d);line-height:1.14;background:var(--title-grad);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 9s linear infinite}
+.titulo .acento{background:var(--title-grad2);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 6s linear infinite}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;padding:16px 30px;border-radius:999px;border:1px solid var(--line);background:var(--w1);color:var(--text);cursor:pointer;font-family:inherit;transition:.25s}
+.btn:hover{transform:translateY(-3px);background:var(--w2);box-shadow:0 12px 28px var(--sh)}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn.wa{background:var(--green);border-color:var(--green);color:#04210f;box-shadow:0 10px 26px rgba(34,197,94,.35)}
+.btn.wa:hover{background:#2ee06f}
+.btn.mail{background:var(--a2);border-color:var(--a2);color:var(--a2-ink)}
+.btn[disabled]{opacity:.6;cursor:wait}
+/* HERO */
+.hero{position:relative;overflow:hidden;padding:72px 24px 88px;background:var(--bg)}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:var(--blob-op);pointer-events:none;animation:floaty 14s ease-in-out infinite alternate}
+.b1{width:420px;height:420px;left:-120px;bottom:-120px;background:var(--b1)}
+.b2{width:360px;height:360px;right:-60px;top:-100px;background:var(--b2);animation-duration:17s}
+.b3{width:260px;height:260px;left:45%;top:35%;background:var(--b3);animation-duration:20s}
+@keyframes floaty{50%{transform:translate(50px,-40px) scale(1.15)}100%{transform:translate(-30px,30px) scale(.95)}}
+.hero-in{position:relative;z-index:1;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(30px,5vw,54px);margin:0}
+.lead{margin-top:24px;max-width:520px;color:var(--muted);font-size:clamp(16px,2vw,19px)}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.checks{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:14px;color:var(--muted)}
+.checks span:before{content:"✔";color:var(--green);margin-right:6px}
+.hero[data-hl=centrado] .hero-in{grid-template-columns:1fr;max-width:760px;text-align:center}
+.hero[data-hl=centrado] .lead{margin-inline:auto}
+.hero[data-hl=centrado] .btns,.hero[data-hl=centrado] .checks{justify-content:center}
+@media(max-width:900px){.hero{padding:28px 20px 60px}.hero-in{grid-template-columns:minmax(0,1fr);gap:36px}.pw{order:-1;width:100%;max-width:520px;margin:0 auto}}
+/* REPRODUCTOR */
+.pw{position:relative}
+.player{--text:#f3f6ff;--muted:#a8b1cc;color:var(--text);position:relative;display:flex;flex-direction:column;background:var(--player-bg);border:1px solid rgba(255,255,255,.14);border-radius:var(--r-xl);padding:28px;box-shadow:0 30px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12)}
+.player:before{content:"";position:absolute;inset:-2px;border-radius:calc(var(--r-xl) + 2px);z-index:-1;background:conic-gradient(var(--a2),var(--a1),var(--a3),var(--a2));opacity:.35;filter:blur(18px);animation:spin 8s linear infinite}
+.player.playing:before{opacity:.75;animation-duration:4s}
+.p-info{display:contents}.disc-wrap{order:1;display:grid;place-items:center;margin-bottom:18px}.screen{order:2}.p-row{order:3}.p-hint{order:4}.p-ctrl{order:5}
+.disc{position:relative;width:132px;height:132px;border-radius:50%;background:radial-gradient(circle,#0b1022 0 22%,transparent 23%),radial-gradient(circle,var(--a1) 0 17%,transparent 18%),repeating-radial-gradient(circle,#151c38 0 3px,#0a0f22 3px 6px);box-shadow:0 14px 30px rgba(0,0,0,.55),0 0 0 5px rgba(255,255,255,.06);animation:spin 5s linear infinite paused}
+.player.playing .disc{animation-play-state:running}
+.screen{position:relative;height:88px;border-radius:var(--r-md);overflow:hidden;background:var(--screen-bg);border:1px solid rgba(255,255,255,.1);display:flex;align-items:flex-end;padding:0 18px 10px}
+.live{position:absolute;left:18px;top:10px;font-family:var(--f-s);font-weight:700;font-size:26px;color:var(--a2);text-shadow:0 0 18px rgba(var(--a2-rgb),.6)}
+.live small{font-size:13px;color:var(--muted);margin-left:8px;text-shadow:none}
+.bars{display:flex;align-items:flex-end;gap:7px;width:100%;height:34px}
+.bars i{flex:1;height:30%;border-radius:999px;background:linear-gradient(180deg,var(--a2),rgba(var(--a1-rgb),.85));opacity:.4;animation:eq 1.8s ease-in-out infinite alternate}
+.bars.on i{opacity:1;animation-duration:1s}
+.bars i:nth-child(3n){animation-delay:-.4s}.bars i:nth-child(4n){animation-delay:-.8s}.bars i:nth-child(5n){animation-delay:-.2s}.bars i:nth-child(7n){animation-delay:-1.2s}
+@keyframes eq{from{height:14%}to{height:100%}}
+.p-row{display:flex;align-items:center;justify-content:space-between;margin-top:20px;gap:10px}
+.p-row h3{font-family:var(--f-d);font-size:18px;margin:0}
+.badge{font-size:12px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid rgba(var(--a1-rgb),.65);color:#fff;background:rgba(var(--a1-rgb),.2);display:inline-flex;align-items:center;gap:8px}
+.badge:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--a1);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.3;transform:scale(.7)}}
+.p-hint{margin:10px 0 0;color:var(--muted);font-size:14px;min-height:21px}.p-hint.err{color:#ffb3bb}
+.p-ctrl{display:flex;align-items:center;gap:14px;margin-top:20px}
+.play{position:relative;width:66px;height:66px;border-radius:50%;flex:none;border:0;cursor:pointer;background:var(--a1);color:var(--a1-ink);font-size:22px;box-shadow:0 10px 26px rgba(var(--a1-rgb),.45);transition:transform .25s}
+.play:hover{transform:scale(1.1)}
+.play:before,.play:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(var(--a1-rgb),.7);animation:ring 2.4s ease-out infinite;pointer-events:none}
+.play:after{animation-delay:1.2s}
+@keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(1.9);opacity:0}}
+.play.loading{font-size:0}
+.play.loading:before{inset:15px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;opacity:1;animation:spin .8s linear infinite}
+.play.loading:after{display:none}
+.vol{flex:1;display:flex;align-items:center;gap:10px;padding:0 18px 0 8px;height:52px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05)}
+.mute{border:0;background:none;color:inherit;font-size:18px;cursor:pointer;width:38px;height:38px;border-radius:50%;flex:none}
+.vol input{flex:1;min-width:0;accent-color:var(--a2)}
+.vol output{font-size:12px;color:var(--muted);min-width:32px;text-align:right}
+.player[data-pv=ondas] .disc-wrap{display:none}.player[data-pv=ondas] .screen{height:150px}.player[data-pv=ondas] .bars{height:78px;gap:5px}
+.player[data-pv=compacto]{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"d i" "c c";gap:18px;align-items:center;padding:22px}
+.player[data-pv=compacto] .disc-wrap{grid-area:d;margin:0}.player[data-pv=compacto] .disc{width:84px;height:84px}.player[data-pv=compacto] .screen{display:none}.player[data-pv=compacto] .p-info{display:block;grid-area:i}.player[data-pv=compacto] .p-row{margin-top:0;flex-wrap:wrap}.player[data-pv=compacto] .p-ctrl{grid-area:c;margin-top:0}
+@media(max-width:560px){.player{padding:20px 16px}.disc{width:112px;height:112px}.screen{height:78px}.live{font-size:22px}.play{width:60px;height:60px}.vol{height:48px;padding:0 12px 0 4px}}
+/* SECCIONES */
+section{padding:84px 24px}.wrap{max-width:1180px;margin:0 auto}
+h2.titulo{font-size:clamp(26px,3.6vw,38px);margin:0}
+.sec-sub,.sub{color:var(--muted);margin-top:14px;max-width:640px}
+.quienes,.aliados,.faq{background:var(--bg)}.portafolio,.comentarios,.contacto,.noticias{background:var(--bg2)}.servicios{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+@media(max-width:900px){section{padding:56px 20px}}
+.quienes .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.quienes p{color:var(--soft);margin:18px 0 0}.quienes p strong{color:var(--text)}.quienes .btn{margin-top:24px}
+@media(max-width:900px){.quienes .wrap{grid-template-columns:1fr;gap:36px}}
+.stack{display:grid;gap:18px}
+.tile{position:relative;display:flex;align-items:center;gap:18px;padding:20px 24px;border-radius:var(--r-lg);color:#fff!important;border:1px solid rgba(255,255,255,.35);overflow:hidden;box-shadow:0 6px 0 var(--edge),0 16px 28px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.45);transition:.25s}
+.tile:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .7s}
+.tile:hover{transform:translateY(-4px) scale(1.02)}.tile:hover:after{left:130%}
+.tile:active{transform:translateY(4px);box-shadow:0 2px 0 var(--edge),0 8px 16px rgba(0,0,0,.35)}
+.tile .ico{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.85),rgba(255,255,255,.25) 55%,rgba(0,0,0,.15));box-shadow:0 6px 12px rgba(0,0,0,.35);transition:transform .4s}
+.tile:hover .ico{transform:rotate(-12deg) scale(1.12)}
+.tile h3{font-family:var(--f-s);font-size:19px;line-height:1.2;margin:0}.tile p{margin:4px 0 0;font-size:14px;color:rgba(255,255,255,.94)}
+.tile .go{margin-left:auto;font-size:26px;font-weight:700;transition:transform .25s}.tile:hover .go{transform:translateX(6px)}
+.t-radio{--edge:var(--t1e);background:var(--t1)}.t-publi{--edge:var(--t2e);background:var(--t2)}.t-artist{--edge:var(--t3e);background:var(--t3)}.t-evento{--edge:var(--t4e);background:var(--t4)}
+.grid3,.grid4{display:grid;gap:22px;margin-top:36px}.grid3{grid-template-columns:repeat(3,1fr)}.grid4{grid-template-columns:repeat(4,1fr)}
+.card,.quote,.fcard,.qa{background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid var(--line);box-shadow:0 14px 34px var(--sh)}
+.card{position:relative;display:flex;flex-direction:column;border-radius:var(--r-xl);padding:28px;transition:.35s}
+.card:hover{transform:translateY(-8px);border-color:rgba(var(--a2-rgb),.55)}
+.ci{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:24px;background:rgba(var(--a2-rgb),.13);border:1px solid rgba(var(--a2-rgb),.3);transition:transform .4s}
+.card:hover .ci{transform:rotate(-10deg) scale(1.12)}
+.card h3{font-family:var(--f-d);font-size:17px;line-height:1.25;margin:16px 0 0}.card p{color:var(--muted);font-size:14.5px;margin:10px 0 0}
+.price{margin-top:auto;padding-top:18px;color:var(--muted);font-size:14px}.price b{font-family:var(--f-s);font-size:30px;color:var(--a2);margin-left:6px}.hasta{margin-left:6px}
+.card .btn{margin-top:18px;width:100%}
+.tag{align-self:flex-start;margin-top:14px;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;color:var(--tag-ink);background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.4)}
+@media(min-width:901px){.servicios .grid3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1000px){.grid4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.grid3{grid-template-columns:1fr}}
+@media(max-width:560px){.grid4{grid-template-columns:1fr}}
+/* ESFERA */
+section.esfera{position:relative;padding:0;height:640px;overflow:hidden;background:#0a0a12}
+.esfera-box{position:absolute;inset:0;touch-action:pan-y}.esfera-box canvas{display:block;width:100%;height:100%}.esfera-box.explore{box-shadow:inset 0 0 0 2px rgba(var(--a2-rgb),.7)}
+.mundo-ui{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding:18px;pointer-events:none;color:#f3f6ff}
+.mundo-top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-start}
+.mundo-search,.mundo-ctrl,.mundo-card{pointer-events:auto}
+.mundo-search{display:flex;align-items:center;flex:1 1 260px;max-width:380px;padding:4px 4px 4px 16px;border-radius:999px;background:rgba(5,9,20,.78);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18)}
+.mundo-search input{flex:1;min-width:0;background:none;border:0;outline:none;color:#fff;font:inherit;font-size:15px;padding:10px 6px}
+.mundo-search button{width:42px;height:42px;flex:none;border-radius:50%;border:0;cursor:pointer;background:var(--a1);color:var(--a1-ink)}
+.mundo-ctrl{display:flex;flex-wrap:wrap;gap:8px}
+.mundo-ctrl button{height:42px;min-width:42px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(5,9,20,.78);backdrop-filter:blur(10px);color:#fff;font:600 14px inherit;cursor:pointer}
+.mundo-ctrl .mx[aria-pressed=true]{background:var(--a2);border-color:var(--a2);color:var(--a2-ink)}
+.mundo-card{align-self:flex-start;max-width:400px;padding:20px 22px;border-radius:var(--r-lg);background:rgba(5,9,20,.82);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.16)}
+.mundo-card h3{font-family:var(--f-d);font-size:17px;margin:0;color:#fff}.mundo-card p{margin:8px 0 0;font-size:14px;color:#cdd3e6}.mundo-card small{display:block;margin-top:10px;font-size:12px;color:#a8b1cc}.mundo-card .btn{margin-top:14px;padding:12px 22px;font-size:14px}
+@media(max-width:560px){section.esfera{height:580px}.mundo-ui{padding:12px}.mundo-card{align-self:stretch;max-width:none}.mundo-ctrl .mx{flex:1}}
+/* VIDEO */
+.vc{position:relative;margin-top:32px}
+.vc-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:6px 2px 14px}
+.vc-track::-webkit-scrollbar{display:none}
+.vc-slide{flex:0 0 72%;scroll-snap-align:start;margin:0;border-radius:var(--r-xl);overflow:hidden;background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid var(--line);box-shadow:0 16px 36px var(--sh)}
+.vc-frame{position:relative;aspect-ratio:16/9;background:#000}.vc-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vc-slide figcaption{padding:16px 22px 20px}.vc-slide h3{font-family:var(--f-d);font-size:16px;margin:0}.vc-slide p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.vc-nav{display:flex;justify-content:center;gap:14px;margin-top:10px}
+.vc-btn{width:52px;height:52px;border-radius:50%;border:0;background:var(--a1);color:var(--a1-ink);font-size:24px;font-weight:700;cursor:pointer;transition:transform .25s}.vc-btn:hover{transform:scale(1.1)}
+@media(max-width:900px){.vc-slide{flex-basis:90%}}
+/* PORTAFOLIO */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chip{font:600 14px inherit;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:var(--w1);color:var(--muted);cursor:pointer;transition:.25s}
+.chip:hover{color:var(--text);transform:translateY(-2px)}.chip.on{background:var(--a1);border-color:var(--a1);color:var(--a1-ink)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+.work{position:relative;margin:0;aspect-ratio:4/3;border-radius:var(--r-xl);overflow:hidden;background:var(--g);display:grid;place-items:center;border:1px solid rgba(255,255,255,.18);box-shadow:0 16px 36px var(--sh);transition:.35s}
+.work:hover{transform:translateY(-6px) rotate(-.6deg)}.work .emo{font-size:56px;transition:transform .5s}.work:hover .emo{transform:scale(1.25) rotate(8deg)}
+.work img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:36px 20px 18px;background:linear-gradient(0deg,rgba(5,9,20,.92),transparent);transform:translateY(40%);opacity:0;transition:.35s;color:#fff}
+.work:hover .cap{transform:none;opacity:1}.cap h3{font-family:var(--f-d);font-size:15px;margin:0}.cap p{font-size:13px;color:#cdd3e6;margin:4px 0 0}
+.work.hide{display:none}.work.pp{animation:pop .5s}
+.gallery-note{margin-top:22px;color:var(--muted);font-size:14px}.gallery-note a{color:var(--a2);text-decoration:underline!important}
+@media(hover:none){.cap{transform:none;opacity:1}}
+@media(max-width:900px){.gallery{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.gallery{grid-template-columns:1fr}}
+.row-btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+/* COMENTARIOS */
+.wall{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px}
+.quote{position:relative;display:flex;flex-direction:column;border-radius:var(--r-xl);padding:28px;transition:.35s}
+.quote:hover{transform:translateY(-6px);border-color:rgba(var(--a3-rgb),.55)}
+.quote:before{content:"“";position:absolute;right:22px;top:4px;font-family:var(--f-s);font-size:78px;line-height:1;color:rgba(var(--a3-rgb),.22)}
+.stars{color:var(--a3);letter-spacing:3px;font-size:17px}.quote p{margin:12px 0 0;color:var(--soft);font-size:15px}
+.who{margin-top:auto;padding-top:18px;display:flex;align-items:center;gap:12px}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:linear-gradient(140deg,var(--a1),var(--a2));flex:none}
+.who b{display:block;font-size:14px}.who small{color:var(--muted);font-size:12.5px}
+.pend{margin-left:auto;font-size:11.5px;color:var(--a3);border:1px solid rgba(var(--a3-rgb),.5);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.cform{max-width:760px;margin:44px auto 0}.cform .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rate{display:flex;gap:6px;margin:0 0 14px 4px}.rate button{border:0;background:none;font-size:30px;line-height:1;color:var(--w3);cursor:pointer;transition:.2s}.rate button.on{color:var(--a3)}.rate button:hover{transform:scale(1.25) rotate(-8deg)}
+@media(max-width:900px){.wall{grid-template-columns:1fr}.cform .two{grid-template-columns:1fr}}
+/* FAQ */
+.faq-list{max-width:860px;margin-top:32px;display:grid;gap:14px}
+.qa{border-radius:var(--r-lg);transition:.3s}.qa:hover{border-color:rgba(var(--a2-rgb),.45)}.qa[open]{border-color:rgba(var(--a2-rgb),.65)}
+.qa summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;list-style:none;padding:20px 24px;font-family:var(--f-d);font-size:15px;line-height:1.35}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary:after{content:"+";flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:22px Inter,sans-serif;color:var(--a2);background:rgba(var(--a2-rgb),.13);transition:.35s}
+.qa[open] summary:after{transform:rotate(135deg);background:rgba(var(--a1-rgb),.18);color:var(--a1)}
+.ans{padding:0 24px 22px;color:var(--soft);font-size:15px;animation:ansIn .45s}.ans a{color:var(--a2);text-decoration:underline!important}
+@keyframes ansIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+/* CONTACTO */
+.forms{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
+.fcard{position:relative;border-radius:var(--r-xl);padding:30px;transition:.35s}.fcard:hover{transform:translateY(-6px)}
+.f-wa:hover{border-color:rgba(34,197,94,.6)}.f-mail:hover{border-color:rgba(var(--a2-rgb),.6)}
+.fcard h3{font-family:var(--f-d);font-size:19px;margin:0}.fcard>p{color:var(--muted);font-size:14.5px;margin:8px 0 20px}
+.field{display:block;margin-bottom:14px}.field span{display:block;font-size:13px;color:var(--muted);margin:0 0 6px 6px}
+.field input,.field select,.field textarea{width:100%;font:inherit;font-size:15px;color:var(--text);background:var(--field-bg);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;transition:.25s}
+.field textarea{min-height:108px;resize:vertical}.field select option{background:var(--panel);color:var(--text)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--a2);box-shadow:0 0 0 4px rgba(var(--a2-rgb),.18)}
+.f-wa .field input:focus,.f-wa .field select:focus,.f-wa .field textarea:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+.fcard .btn{width:100%;margin-top:6px}
+.hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+.msg{margin-top:14px;font-size:14px;min-height:20px}.msg.ok{color:var(--ok);animation:pop .5s}.msg.err{color:var(--err)}
+@media(max-width:900px){.forms{grid-template-columns:1fr}}
+/* PIE */
+.foot{background:var(--bg);border-top:1px solid var(--line);padding:44px 24px 36px;text-align:center}
+.foot .brand{display:inline-block;padding:0}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 8px;margin:18px 0 0}
+.foot-links a{font-size:14px;color:var(--muted);padding:8px 14px;border-radius:999px;transition:.25s}.foot-links a:hover{color:var(--text);background:var(--w2)}
+.foot-copy{margin:22px auto 0;max-width:760px;font-size:13px;color:var(--muted)}.foot-copy b{color:var(--soft)}
+@media(prefers-reduced-motion:reduce){.seballo-wrapper *,.seballo-wrapper *:before,.seballo-wrapper *:after{animation:none!important;transition:none!important}.rv{opacity:1}}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600&family=Cinzel:wght@600;700&family=Syne:wght@700;800&family=Bricolage+Grotesque:wght@700;800&display=swap" rel="stylesheet">
+
+<div class="seballo-wrapper" data-theme="neon">
+<header class="nav">
+  <a class="brand" href="#inicio">SEBALLO<span>PRODUCTIONS</span></a>
+  <nav class="menu" aria-label="Principal">
+    <a href="#quienes">Quiénes somos</a><a href="#servicios">Servicios</a><a href="#noticias">Noticias</a>
+    <a href="https://sites.google.com/view/seballo/publicidad-noticias" target="_blank">Publicidad</a>
+    <a href="#portafolio">Portafolio</a><a href="#aliados">Aliados</a><a href="#comentarios">Comentarios</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a>
+  </nav>
+  <div class="themes" id="themes" role="group" aria-label="Cambiar tema">
+    <button type="button" data-t="neon" title="Neón Noche" aria-label="Neón Noche" style="background:linear-gradient(135deg,#ff4d5e,#2fd8f0)"></button>
+    <button type="button" data-t="oro" title="Dorado Lujo" aria-label="Dorado Lujo" style="background:linear-gradient(135deg,#d4a64a,#fff1c9)"></button>
+    <button type="button" data-t="caribe" title="Caribe Tropical" aria-label="Caribe Tropical" style="background:linear-gradient(135deg,#ff6b4a,#ffd23f)"></button>
+    <button type="button" data-t="claro" title="Claro Moderno" aria-label="Claro Moderno" style="background:linear-gradient(135deg,#fff,#1f6bff)"></button>
+  </div>
+  <a class="cta-nav" href="https://sites.google.com/view/seballo/contacto-aqui" target="_blank">Registrarme gratis</a>
+</header>
+
+<main id="inicio">
+<div class="hero" id="hero" data-hl="clasico">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="hero-in">
+    <div class="rv">
+      <h1 class="titulo">Tu Emisora, Tus Eventos Y Tu Negocio <span class="acento">En El Mismo Lugar</span></h1>
+      <p class="lead">Escucha música y noticias las 24 horas, vive eventos en vivo y llega a miles de vecinos con publicidad local que sí se escucha y se ve.</p>
+      <div class="btns">
+        <a class="btn wa" href="https://wa.me/18094972320" target="_blank">Hablar por WhatsApp</a>
+        <a class="btn" href="https://sites.google.com/view/seballo/publicidad-noticias" target="_blank">Ver paquetes de publicidad</a>
+      </div>
+      <div class="checks"><span>Emisora 24/7</span><span>Atención directa por WhatsApp</span><span>Producción de eventos</span></div>
+    </div>
+    <div class="pw rv" id="radio" style="--d:.15s">
+      <div class="player" id="player" data-pv="disco">
+        <audio id="audioEl" preload="none" playsinline>Tu navegador no soporta audio HTML5.</audio>
+        <div class="disc-wrap"><div class="disc" aria-hidden="true"></div></div>
+        <div class="screen">
+          <div class="live">EN VIVO <small>Seballo Radio</small></div>
+          <div class="bars" id="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="p-info">
+          <div class="p-row"><h3>Emisora Online 24/7</h3><span class="badge">En vivo</span></div>
+          <p class="p-hint" id="estado" aria-live="polite">Pulsa play para escuchar</p>
+        </div>
+        <div class="p-ctrl">
+          <button class="play" id="play" type="button" aria-label="Reproducir emisora">▶</button>
+          <div class="vol">
+            <button class="mute" id="mute" type="button" aria-label="Silenciar">🔊</button>
+            <input type="range" id="vol" min="0" max="100" value="80" aria-label="Volumen">
+            <output id="volv">80%</output>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="quienes" id="quienes">
+  <div class="wrap">
+    <div class="rv">
+      <h2 class="titulo">Quiénes Somos</h2>
+      <p>Seballo Productions es una productora y organizadora de eventos con su propia emisora online. Conectamos a artistas, negocios y comunidad en un solo ecosistema: radio, video, redes y eventos.</p>
+      <p>Producimos espacios como <strong>"Cuéntame Tu Historia"</strong> y <strong>"Del Conuco a la Ciudad"</strong>, donde las historias reales de la gente tienen voz. Si tienes un negocio, un talento o un evento, te ayudamos a que más gente lo conozca.</p>
+      <a class="btn" href="#contacto">Conversemos</a>
+    </div>
+    <div class="stack">
+      <a class="tile t-radio rv" href="#radio" style="--d:.05s"><span class="ico" aria-hidden="true">📻</span><span><h3>Emisora online</h3><p>Música, noticias y programas. Escucha en vivo</p></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="tile t-publi rv" href="https://sites.google.com/view/seballo/publicidad-noticias" target="_blank" style="--d:.15s"><span class="ico" aria-hidden="true">📣</span><span><h3>Publicidad local</h3><p>Mira el portal donde saldrá tu anuncio</p></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="tile t-artist rv" href="https://sites.google.com/view/seballo/tus-artistas-aqui" target="_blank" style="--d:.25s"><span class="ico" aria-hidden="true">🎵</span><span><h3>Tus artistas aquí</h3><p>Conoce y apoya el talento</p></span><span class="go" aria-hidden="true">›</span></a>
+      <a class="tile t-evento rv" href="https://wa.me/18094972320" target="_blank" style="--d:.35s"><span class="ico" aria-hidden="true">🎤</span><span><h3>Eventos y promoción</h3><p>Escríbenos para organizar tu evento</p></span><span class="go" aria-hidden="true">›</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="esfera" id="mundo" aria-label="Seballo Productions en todo el mundo">
+  <div class="esfera-box" id="esfera3d"></div>
+  <div class="mundo-ui">
+    <div class="mundo-top">
+      <form class="mundo-search" id="mundoForm" autocomplete="off">
+        <input id="mundoInput" list="mundoLista" type="text" placeholder="Busca un país…" aria-label="Buscar un país">
+        <datalist id="mundoLista"></datalist>
+        <button type="submit" aria-label="Buscar">🔍</button>
+      </form>
+      <div class="mundo-ctrl">
+        <button type="button" id="mZoomIn" aria-label="Acercar">＋</button>
+        <button type="button" id="mZoomOut" aria-label="Alejar">－</button>
+        <button type="button" id="mReset" aria-label="Vista inicial">⌂</button>
+        <button type="button" id="mExplore" class="mx" aria-pressed="false">Modo exploración</button>
+      </div>
+    </div>
+    <div class="mundo-card" aria-live="polite">
+      <h3 id="mundoTit">Seballo Productions en todo el mundo</h3>
+      <p id="mundoTxt">Busca un país o tócalo en el planeta y mira cómo llegamos hasta allí.</p>
+      <a class="btn wa" id="mundoWa" href="https://wa.me/18094972320" target="_blank">Hablar por WhatsApp</a>
+      <small>Usa «Modo exploración» para acercar con la rueda o con dos dedos.</small>
+    </div>
+  </div>
+</section>
+
+<section class="servicios" id="servicios">
+  <div class="wrap">
+    <h2 class="titulo rv">Servicios Y Precios</h2>
+    <p class="sub rv" style="--d:.1s">Precios de referencia en pesos dominicanos. Cada trabajo se confirma por WhatsApp según tu fecha y necesidad.</p>
+    <div class="grid3">
+      <article class="card rv"><div class="ci" aria-hidden="true">🎤</div><h3>Producción De Eventos</h3><p>Organización completa: logística, sonido, animación y coordinación.</p><div class="price">desde<b>RD$ 15,000</b></div><a class="btn" href="https://wa.me/18094972320?text=Hola,%20quiero%20cotizar%20producci%C3%B3n%20de%20eventos" target="_blank">Cotizar por WhatsApp</a></article>
+      <article class="card rv" style="--d:.12s"><div class="ci" aria-hidden="true">📡</div><h3>Transmisión En Vivo De Eventos</h3><p>Tu evento en directo por la emisora y redes, con cámara y audio profesional.</p><div class="price">desde<b>RD$ 8,000</b></div><a class="btn" href="https://wa.me/18094972320?text=Hola,%20quiero%20cotizar%20una%20transmisi%C3%B3n%20en%20vivo" target="_blank">Cotizar por WhatsApp</a></article>
+      <article class="card rv" style="--d:.24s"><div class="ci" aria-hidden="true">📸</div><h3>Cobertura De Foto Y Video</h3><p>Fotos, clips y resumen en video listo para publicar.</p><div class="price">desde<b>RD$ 6,000</b></div><a class="btn" href="https://wa.me/18094972320?text=Hola,%20quiero%20cotizar%20cobertura%20de%20foto%20y%20video" target="_blank">Cotizar por WhatsApp</a></article>
+      <article class="card rv" style="--d:.36s"><div class="ci" aria-hidden="true">🎵</div><h3>Publicación De Temas Musicales</h3><p>Publicamos y promocionamos tu tema en la emisora, el portal y las redes.</p><div class="price">desde<b>RD$ 2,500</b><span class="hasta">hasta</span><b>RD$ 4,000</b></div><a class="btn" href="https://wa.me/18094972320?text=Hola,%20quiero%20cotizar%20la%20publicaci%C3%B3n%20de%20un%20tema%20musical" target="_blank">Cotizar por WhatsApp</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="noticias" id="noticias">
+  <div class="wrap">
+    <h2 class="titulo rv">Noticias En Video</h2>
+    <p class="sec-sub rv" style="--d:.1s">Mira lo último en video. Desliza o usa las flechas para ver más.</p>
+    <div class="vc rv" style="--d:.15s">
+      <div class="vc-track" id="vcTrack">
+        <figure class="vc-slide"><div class="vc-frame"><iframe src="https://drive.google.com/file/d/1SmgLi7yWLUj-OzoFBOs8urVgUFM_60DM/preview" title="Noticia en video 1" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div><figcaption><h3>Noticia en video 1</h3><p>Seballo Productions</p></figcaption></figure>
+        <figure class="vc-slide"><div class="vc-frame"><iframe src="https://drive.google.com/file/d/1Hy9Ju3WorQSiFoKe_EkzGSXAfvrQLkOM/preview" title="Noticia en video 2" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div><figcaption><h3>Noticia en video 2</h3><p>Seballo Productions</p></figcaption></figure>
+        <!-- Para agregar más videos, copia un bloque <figure> completo aquí y cambia el ID entre /d/ y /preview -->
+      </div>
+      <div class="vc-nav"><button class="vc-btn" id="vcPrev" type="button" aria-label="Video anterior">‹</button><button class="vc-btn" id="vcNext" type="button" aria-label="Video siguiente">›</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="portafolio" id="portafolio">
+  <div class="wrap">
+    <h2 class="titulo rv">Portafolio</h2>
+    <p class="sec-sub rv" style="--d:.1s">Algunos de los eventos, transmisiones y campañas que hemos producido.</p>
+    <div class="filters rv" id="filters" style="--d:.15s">
+      <button class="chip on" data-f="todo" type="button">Todo</button><button class="chip" data-f="eventos" type="button">Eventos</button><button class="chip" data-f="vivo" type="button">Transmisiones</button><button class="chip" data-f="artistas" type="button">Artistas</button><button class="chip" data-f="publicidad" type="button">Publicidad</button>
+    </div>
+    <!-- REEMPLAZA estos cuadros: agrega dentro de cada .work una foto <img src="URL" alt="Descripción"> y cambia título y descripción -->
+    <div class="gallery" id="gallery">
+      <figure class="work rv" data-cat="eventos" style="--g:linear-gradient(140deg,#8a3df0,#e25bd0)"><span class="emo" aria-hidden="true">🎉</span><figcaption class="cap"><h3>Evento comunitario</h3><p>Producción completa y animación</p></figcaption></figure>
+      <figure class="work rv" data-cat="vivo" style="--d:.08s;--g:linear-gradient(140deg,#1747c9,#2fd8f0)"><span class="emo" aria-hidden="true">📡</span><figcaption class="cap"><h3>Transmisión en vivo</h3><p>Cámara y audio por la emisora y redes</p></figcaption></figure>
+      <figure class="work rv" data-cat="artistas" style="--d:.16s;--g:linear-gradient(140deg,#0f8f66,#2fc58f)"><span class="emo" aria-hidden="true">🎤</span><figcaption class="cap"><h3>Entrevista a artista</h3><p>Promoción de temas y presentaciones</p></figcaption></figure>
+      <figure class="work rv" data-cat="publicidad" style="--g:linear-gradient(140deg,#f0561f,#ff9a4d)"><span class="emo" aria-hidden="true">📣</span><figcaption class="cap"><h3>Campaña de negocio local</h3><p>Anuncios en la emisora y el portal</p></figcaption></figure>
+      <figure class="work rv" data-cat="eventos" style="--d:.08s;--g:linear-gradient(140deg,#ff4d5e,#8a3df0)"><span class="emo" aria-hidden="true">🎶</span><figcaption class="cap"><h3>Fiesta y concierto</h3><p>Sonido, luces y coordinación</p></figcaption></figure>
+      <figure class="work rv" data-cat="vivo" style="--d:.16s;--g:linear-gradient(140deg,#123a8f,#8a3df0)"><span class="emo" aria-hidden="true">📸</span><figcaption class="cap"><h3>Cobertura foto y video</h3><p>Clips y resumen listo para publicar</p></figcaption></figure>
+    </div>
+    <p class="gallery-note rv">¿Quieres ver más trabajos o ser parte del próximo? <a href="https://wa.me/18094972320" target="_blank">Escríbenos por WhatsApp</a>.</p>
+  </div>
+</section>
+
+<section class="aliados" id="aliados">
+  <div class="wrap">
+    <h2 class="titulo rv">Aliados Recomendados</h2>
+    <p class="sec-sub rv" style="--d:.1s">Negocios de confianza que trabajan con nosotros para que tu evento salga completo.</p>
+    <div class="grid4">
+      <article class="card rv"><div class="ci" aria-hidden="true">🍽️</div><h3>Catering Y Banquetes</h3><p>Comida y bebida para eventos pequeños y grandes.</p><a class="btn" href="https://wa.me/18094972320?text=Hola,%20quiero%20un%20aliado%20de%20catering%20para%20mi%20evento" target="_blank">Pedir recomendación</a></article>
+      <article class="card rv" style="--d:.1s"><div class="ci" aria-hidden="true">🏛️</div><h3>Salones Y Locales</h3><p>Espacios para fiestas, conciertos, reuniones y celebraciones.</p><a class="btn" href="https://wa.me/18094972320?text=Hola,%20busco%20un%20sal%C3%B3n%20o%20local%20para%20mi%20evento" target="_blank">Pedir recomendación</a></article>
+      <article class="card rv" style="--d:.2s"><div class="ci" aria-hidden="true">📷</div><h3>Fotógrafos Y Videógrafos</h3><p>Profesionales que cubren tu evento junto a nuestro equipo.</p><span class="tag">Comisión por referido</span><a class="btn" href="https://wa.me/18094972320?text=Hola,%20busco%20un%20fot%C3%B3grafo%20o%20vide%C3%B3grafo%20para%20mi%20evento" target="_blank">Pedir recomendación</a></article>
+      <article class="card rv" style="--d:.3s"><div class="ci" aria-hidden="true">🎛️</div><h3>Sonido, Luces Y Decoración</h3><p>Equipos y ambientación para que tu evento se vea y se escuche bien.</p><a class="btn" href="https://wa.me/18094972320?text=Hola,%20busco%20sonido,%20luces%20o%20decoraci%C3%B3n%20para%20mi%20evento" target="_blank">Pedir recomendación</a></article>
+    </div>
+    <div class="row-btns rv">
+      <a class="btn wa" href="https://wa.me/18094972320?text=Hola,%20quiero%20ser%20aliado%20de%20Seballo%20Productions" target="_blank">Quiero ser aliado</a>
+      <a class="btn" href="https://wa.me/18094972320?text=Hola,%20quiero%20recomendar%20un%20aliado" target="_blank">Recomendar un aliado</a>
+    </div>
+  </div>
+</section>
+
+<section class="comentarios" id="comentarios">
+  <div class="wrap">
+    <h2 class="titulo rv">Comentarios De Clientes Y Visitantes</h2>
+    <p class="sec-sub rv" style="--d:.1s">Lo que dicen quienes trabajan con nosotros y quienes nos escuchan. Tú también puedes dejar tu comentario.</p>
+    <div class="wall" id="wall"></div>
+    <form class="fcard cform rv" id="formCom" novalidate>
+      <h3>Deja Tu Comentario</h3>
+      <p>Lo leemos y lo publicamos aquí después de revisarlo.</p>
+      <div class="two">
+        <label class="field"><span>Tu nombre</span><input type="text" name="nombre" placeholder="Ej: Ana López" required autocomplete="name"></label>
+        <label class="field"><span>¿Eres cliente o visitante?</span><select name="tipo"><option>Visitante</option><option>Cliente</option><option>Artista</option><option>Oyente</option></select></label>
+      </div>
+      <div class="field"><span>Tu calificación</span></div>
+      <div class="rate" id="rate" role="radiogroup" aria-label="Calificación">
+        <button type="button" data-v="1" aria-label="1 estrella">★</button><button type="button" data-v="2" aria-label="2 estrellas">★</button><button type="button" data-v="3" aria-label="3 estrellas">★</button><button type="button" data-v="4" aria-label="4 estrellas">★</button><button type="button" data-v="5" aria-label="5 estrellas">★</button>
+      </div>
+      <label class="field"><span>Tu comentario</span><textarea name="comentario" placeholder="Cuéntanos tu experiencia" required></textarea></label>
+      <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn mail" type="submit">Publicar comentario</button>
+      <div class="msg" id="msgCom" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<section class="faq" id="preguntas">
+  <div class="wrap">
+    <h2 class="titulo rv">Preguntas Frecuentes</h2>
+    <p class="sec-sub rv" style="--d:.1s">Respuestas rápidas a lo que más nos preguntan.</p>
+    <div class="faq-list">
+      <details class="qa rv"><summary>¿Cómo anuncio mi negocio en la emisora?</summary><div class="ans">Escríbenos por WhatsApp, cuéntanos qué vendes y te armamos un paquete de publicidad. Puedes ver dónde saldrá tu anuncio en el <a href="https://sites.google.com/view/seballo/publicidad-noticias" target="_blank">portal de Publicidad y Noticias</a>.</div></details>
+      <details class="qa rv" style="--d:.06s"><summary>¿Cuánto cuestan los servicios?</summary><div class="ans">Producción de eventos desde RD$ 15,000, transmisión en vivo desde RD$ 8,000, cobertura de foto y video desde RD$ 6,000 y publicación de temas musicales de RD$ 2,500 a RD$ 4,000. Son precios de referencia: el valor final se confirma por WhatsApp según tu fecha y necesidad.</div></details>
+      <details class="qa rv" style="--d:.12s"><summary>¿Pueden transmitir mi evento en vivo?</summary><div class="ans">Sí. Transmitimos tu evento en directo por la emisora y las redes, con cámara y audio profesional. Escríbenos con la fecha y el lugar para cotizarlo.</div></details>
+      <details class="qa rv" style="--d:.18s"><summary>¿Cómo puedo promocionar mi música o mi talento?</summary><div class="ans">Entra a la página <a href="https://sites.google.com/view/seballo/tus-artistas-aqui" target="_blank">Tus artistas aquí</a> o escríbenos por WhatsApp. Podemos promocionar tus temas y hacerte entrevistas.</div></details>
+      <details class="qa rv" style="--d:.24s"><summary>¿La emisora está disponible las 24 horas?</summary><div class="ans">Sí. Pulsa el botón de play en la parte de arriba de esta página para escucharnos en vivo, a cualquier hora.</div></details>
+      <details class="qa rv" style="--d:.3s"><summary>¿Cómo puedo ser aliado de Seballo Productions?</summary><div class="ans">Si tienes un negocio de catering, salones, fotografía, video, sonido o decoración, escríbenos por WhatsApp. Te contamos cómo funciona la alianza y la comisión por referidos.</div></details>
+    </div>
+  </div>
+</section>
+
+<section class="contacto" id="contacto">
+  <div class="wrap">
+    <h2 class="titulo rv">Escríbenos</h2>
+    <p class="sec-sub rv" style="--d:.1s">Elige cómo prefieres contactarnos: respuesta rápida por WhatsApp o un mensaje a nuestro correo.</p>
+    <div class="forms">
+      <form class="fcard f-wa rv" id="formWa" novalidate>
+        <h3>Por WhatsApp</h3><p>Llena los datos y se abrirá WhatsApp con tu mensaje listo para enviar.</p>
+        <label class="field"><span>Tu nombre</span><input type="text" name="nombre" placeholder="Ej: María Pérez" required autocomplete="name"></label>
+        <label class="field"><span>¿Qué necesitas?</span><select name="servicio"><option>Publicidad en la emisora</option><option>Producción de eventos</option><option>Transmisión en vivo</option><option>Cobertura de foto y video</option><option>Promoción de artistas</option><option>Otro</option></select></label>
+        <label class="field"><span>Mensaje</span><textarea name="mensaje" placeholder="Cuéntanos fecha, lugar o lo que tengas en mente"></textarea></label>
+        <button class="btn wa" type="submit">Enviar por WhatsApp</button>
+        <div class="msg" id="msgWa" role="status" aria-live="polite"></div>
+      </form>
+      <form class="fcard f-mail rv" id="formMail" style="--d:.15s" novalidate>
+        <h3>Por correo</h3><p>Déjanos tus datos y te respondemos a tu correo.</p>
+        <label class="field"><span>Tu nombre</span><input type="text" name="nombre" placeholder="Ej: Juan Rodríguez" required autocomplete="name"></label>
+        <label class="field"><span>Tu correo</span><input type="email" name="email" placeholder="tucorreo@ejemplo.com" required autocomplete="email"></label>
+        <label class="field"><span>Teléfono (opcional)</span><input type="tel" name="telefono" placeholder="809 000 0000" autocomplete="tel"></label>
+        <label class="field"><span>Mensaje</span><textarea name="mensaje" placeholder="¿En qué te podemos ayudar?" required></textarea></label>
+        <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn mail" type="submit">Enviar mensaje</button>
+        <div class="msg" id="msgMail" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <a class="brand" href="#inicio">SEBALLO<span>PRODUCTIONS</span></a>
+  <nav class="foot-links" aria-label="Pie de página">
+    <a href="#quienes">Quiénes somos</a><a href="#servicios">Servicios</a><a href="#noticias">Noticias</a><a href="#portafolio">Portafolio</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a><a href="https://wa.me/18094972320" target="_blank">WhatsApp</a>
+  </nav>
+  <p class="foot-copy">© <span id="anio">2026</span> <b>Seballo Productions</b>. Todos los derechos reservados.<br>Queda prohibida la reproducción total o parcial de los contenidos, marcas, audios, videos e imágenes de este sitio sin autorización por escrito de Seballo Productions.</p>
+</footer>
+</div>
+
+<script>
+const STREAM_URLS=["https://radiopa.onlineradiohosting.com/8004/stream"]; // varias direcciones: si una falla prueba la siguiente
+const FORM_EMAIL="st998948@gmail.com";
+const WHATSAPP="18094972320";
+const EVENTOS_URL="https://sites.google.com/view/seballo/contacto-aqui"; // vacío = abre WhatsApp
+const TEMA_INICIAL="neon";          // neon | oro | caribe | claro
+const REPRODUCTOR_INICIAL="disco";  // disco | ondas | compacto
+const PORTADA_INICIAL="clasico";    // clasico | centrado
+
+const $=id=>document.getElementById(id);
+const W=document.querySelector(".seballo-wrapper");
+const playerEl=$("player"),heroEl=$("hero");
+
+/* Temas */
+const themeBtns=document.querySelectorAll("#themes button");
+function aplicaTema(t){
+  W.dataset.theme=t;
+  const bg=getComputedStyle(W).getPropertyValue("--bg").trim();
+  document.documentElement.style.background=bg;document.body.style.background=bg;
+  themeBtns.forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+}
+themeBtns.forEach(b=>b.addEventListener("click",()=>aplicaTema(b.dataset.t)));
+aplicaTema(TEMA_INICIAL);
+playerEl.dataset.pv=REPRODUCTOR_INICIAL;heroEl.dataset.hl=PORTADA_INICIAL;
+
+/* Reproductor */
+const audio=$("audioEl"); // elemento HTML5 <audio>
+audio.addEventListener("pause",()=>{if(quiere&&audio.getAttribute("src")){quiere=false;clearTimeout(tT);estadoUI("idle")}}); // pausa externa (llamada, auriculares)
+const play=$("play"),bars=$("bars"),estado=$("estado"),vol=$("vol"),volv=$("volv"),mute=$("mute");
+const MAX=5;let quiere=false,reint=0,idx=0,tR=null,tT=null;
+const urls=()=>STREAM_URLS.map(u=>(u||"").trim()).filter(Boolean);
+const conCache=u=>u+(u.indexOf("?")===-1?"?":"&")+"t="+Date.now();
+function estadoUI(s,texto){
+  const hint={idle:"Pulsa play para escuchar",loading:"Conectando con la emisora…",playing:"Escuchando en vivo",error:"No se pudo conectar. Revisa tu internet e intenta de nuevo"};
+  playerEl.classList.toggle("playing",s==="playing");bars.classList.toggle("on",s==="playing");play.classList.toggle("loading",s==="loading");
+  play.textContent=s==="playing"?"❚❚":(s==="loading"?"":"▶");
+  play.setAttribute("aria-label",s==="playing"?"Pausar emisora":(s==="loading"?"Conectando, pulsa para cancelar":"Reproducir emisora"));
+  estado.textContent=texto||hint[s];estado.classList.toggle("err",s==="error");
+}
+function reset(){audio.pause();audio.removeAttribute("src");audio.load()}
+function detener(){quiere=false;clearTimeout(tR);clearTimeout(tT);reset();estadoUI("idle")}
+async function iniciar(){
+  const l=urls();
+  if(!l.length){estadoUI("idle","Falta poner la dirección de la emisora en el código");estado.classList.add("err");return}
+  const url=l[idx%l.length];
+  if(location.protocol==="https:"&&url.indexOf("http://")===0){estadoUI("idle","La emisora usa http y el navegador la bloquea. Necesita una dirección https");estado.classList.add("err");return}
+  quiere=true;clearTimeout(tR);
+  estadoUI("loading",reint?"Reconectando… ("+reint+")":undefined);
+  audio.src=reint>0?conCache(url):url;audio.load();
+  clearTimeout(tT);tT=setTimeout(()=>{if(quiere&&audio.paused)falla()},12000);
+  try{await audio.play()}catch(e){if(e&&e.name==="AbortError")return;falla()}
+}
+function falla(){
+  if(!quiere)return;clearTimeout(tT);reint++;if(urls().length>1)idx++;
+  if(reint>MAX){quiere=false;reset();reint=0;estadoUI("error");return}
+  estadoUI("loading","Reconectando… ("+reint+")");tR=setTimeout(iniciar,Math.min(1000*reint,4000));
+}
+audio.addEventListener("playing",()=>{reint=0;clearTimeout(tT);estadoUI("playing")});
+["waiting","stalled"].forEach(ev=>audio.addEventListener(ev,()=>{
+  if(!quiere)return;if(ev==="waiting")estado.textContent="Cargando…";
+  clearTimeout(tT);tT=setTimeout(()=>{if(quiere&&audio.readyState<3)falla()},10000);
+}));
+audio.addEventListener("error",()=>{if(quiere&&audio.getAttribute("src"))falla()});
+audio.addEventListener("ended",()=>{if(quiere)falla()});
+play.addEventListener("click",()=>{if(quiere)detener();else{reint=0;iniciar()}});
+window.addEventListener("online",()=>{if(quiere&&audio.paused){reint=0;iniciar()}});
+audio.volume=vol.value/100;
+vol.addEventListener("input",()=>{audio.volume=vol.value/100;volv.textContent=vol.value+"%";if(audio.muted&&vol.value>0){audio.muted=false;mute.textContent="🔊"}});
+mute.addEventListener("click",()=>{audio.muted=!audio.muted;mute.textContent=audio.muted?"🔇":"🔊";mute.setAttribute("aria-label",audio.muted?"Activar sonido":"Silenciar")});
+if("mediaSession" in navigator){try{
+  navigator.mediaSession.metadata=new MediaMetadata({title:"Emisora en vivo",artist:"Seballo Productions",album:"Seballo Radio"});
+  navigator.mediaSession.setActionHandler("play",()=>{if(!quiere){reint=0;iniciar()}});
+  navigator.mediaSession.setActionHandler("pause",detener);navigator.mediaSession.setActionHandler("stop",detener);
+}catch(e){}}
+
+/* Animación al scroll */
+const items=document.querySelectorAll(".rv");
+if("IntersectionObserver" in window){
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}}),{threshold:.12});
+  items.forEach(el=>io.observe(el));
+}else items.forEach(el=>el.classList.add("in"));
+
+/* Carousel de videos */
+(function(){
+  const t=$("vcTrack");if(!t)return;
+  const m=d=>{const s=t.querySelector(".vc-slide");if(s)t.scrollBy({left:d*(s.offsetWidth+20),behavior:"smooth"})};
+  $("vcPrev").addEventListener("click",()=>m(-1));$("vcNext").addEventListener("click",()=>m(1));
+})();
+
+/* Portafolio: filtros */
+const chips=document.querySelectorAll("#filters .chip"),works=document.querySelectorAll("#gallery .work");
+chips.forEach(chip=>chip.addEventListener("click",()=>{
+  chips.forEach(c=>c.classList.remove("on"));chip.classList.add("on");const f=chip.dataset.f;
+  works.forEach(w=>{const s=f==="todo"||w.dataset.cat===f;w.classList.toggle("hide",!s);w.classList.remove("pp");if(s){void w.offsetWidth;w.classList.add("pp")}});
+}));
+
+/* Comentarios (reemplaza los ejemplos por comentarios reales) */
+const COMENTARIOS=[
+  {n:"Cliente de ejemplo",r:"Cliente · negocio local",t:"Reemplaza este texto con el comentario real de uno de tus clientes.",s:5},
+  {n:"Oyente de ejemplo",r:"Oyente",t:"Reemplaza este texto con el comentario real de uno de tus oyentes.",s:5},
+  {n:"Artista de ejemplo",r:"Artista",t:"Reemplaza este texto con el comentario real de un artista que hayas promocionado.",s:4}
+];
+const wall=$("wall");
+function addQuote(c,pend,primero){
+  const a=document.createElement("article");a.className="quote rv in";
+  const st=document.createElement("div");st.className="stars";st.setAttribute("aria-label",c.s+" de 5 estrellas");st.textContent="★".repeat(c.s)+"☆".repeat(5-c.s);
+  const p=document.createElement("p");p.textContent=c.t;
+  const who=document.createElement("div");who.className="who";
+  const av=document.createElement("span");av.className="av";av.textContent=(c.n.trim().charAt(0)||"?").toUpperCase();
+  const info=document.createElement("div"),b=document.createElement("b"),sm=document.createElement("small");
+  b.textContent=c.n;sm.textContent=c.r;info.append(b,sm);who.append(av,info);
+  if(pend){const x=document.createElement("span");x.className="pend";x.textContent="En revisión";who.append(x)}
+  a.append(st,p,who);primero?wall.prepend(a):wall.append(a);return a;
+}
+COMENTARIOS.forEach((c,i)=>addQuote(c,false,false).style.setProperty("--d",(i*.1)+"s"));
+let rating=5;const rateBtns=document.querySelectorAll("#rate button");
+const pinta=()=>rateBtns.forEach(b=>b.classList.toggle("on",Number(b.dataset.v)<=rating));
+rateBtns.forEach(b=>b.addEventListener("click",()=>{rating=Number(b.dataset.v);pinta()}));pinta();
+
+async function enviaMail(fd){
+  const r=await fetch("https://formsubmit.co/ajax/"+encodeURIComponent(FORM_EMAIL),{method:"POST",headers:{Accept:"application/json"},body:fd});
+  if(!r.ok)throw new Error("fallo");
+}
+const formCom=$("formCom"),msgCom=$("msgCom");
+formCom.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const btn=formCom.querySelector("button[type=submit]"),d=new FormData(formCom);
+  const nombre=d.get("nombre").toString().trim(),com=d.get("comentario").toString().trim();
+  if(!nombre||!com){msgCom.className="msg err";msgCom.textContent="Escribe tu nombre y tu comentario.";return}
+  d.append("calificacion",rating+" de 5");d.append("_subject","Nuevo comentario para revisar - Seballo Productions");d.append("_template","table");d.append("_captcha","false");
+  btn.disabled=true;msgCom.className="msg";msgCom.textContent="Enviando…";
+  try{
+    await enviaMail(d);
+    addQuote({n:nombre,r:d.get("tipo").toString(),t:com,s:rating},true,true);
+    formCom.reset();rating=5;pinta();
+    msgCom.className="msg ok";msgCom.textContent="¡Gracias! Recibimos tu comentario y lo publicaremos después de revisarlo.";
+  }catch(err){msgCom.className="msg err";msgCom.textContent="No se pudo enviar. Inténtalo de nuevo más tarde."}
+  finally{btn.disabled=false}
+});
+
+/* Formulario WhatsApp */
+const formWa=$("formWa"),msgWa=$("msgWa");
+formWa.addEventListener("submit",e=>{
+  e.preventDefault();const d=new FormData(formWa);
+  const nombre=(d.get("nombre")||"").toString().trim(),serv=d.get("servicio"),m=(d.get("mensaje")||"").toString().trim();
+  if(!nombre){msgWa.className="msg err";msgWa.textContent="Escribe tu nombre para continuar.";return}
+  let t="Hola, soy "+nombre+". Me interesa: "+serv+".";if(m)t+=" "+m;
+  window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(t),"_blank");
+  msgWa.className="msg ok";msgWa.textContent="Abriendo WhatsApp con tu mensaje…";
+});
+
+/* Formulario correo */
+const formMail=$("formMail"),msgMail=$("msgMail");
+formMail.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const btn=formMail.querySelector("button[type=submit]"),d=new FormData(formMail);
+  if(!d.get("nombre").toString().trim()||!d.get("mensaje").toString().trim()||!formMail.email.validity.valid||!d.get("email")){
+    msgMail.className="msg err";msgMail.textContent="Revisa tu nombre, un correo válido y el mensaje.";return}
+  d.append("_subject","Nuevo mensaje desde Seballo Productions");d.append("_template","table");d.append("_captcha","false");
+  btn.disabled=true;msgMail.className="msg";msgMail.textContent="Enviando…";
+  try{await enviaMail(d);formMail.reset();msgMail.className="msg ok";msgMail.textContent="¡Mensaje enviado! Te responderemos pronto."}
+  catch(err){msgMail.className="msg err";msgMail.textContent="No se pudo enviar. Inténtalo de nuevo o escríbenos por WhatsApp."}
+  finally{btn.disabled=false}
+});
+
+/* Año y botón Eventos */
+$("anio").textContent=new Date().getFullYear();
+(function(){
+  const url=(EVENTOS_URL||"").trim(),btn=document.querySelector(".tile.t-evento");
+  if(!btn||!/^https?:\/\//i.test(url))return;
+  btn.href=url;btn.target="_blank";btn.rel="noopener";
+  const p=btn.querySelector("p");if(p)p.textContent="Contáctanos para eventos y promociones";
+})();
+</script>
+
+<!-- Planeta Tierra 3D navegable (globe.gl, basado en Three.js) -->
+<script src="https://cdn.jsdelivr.net/npm/globe.gl@2.27.2/dist/globe.gl.min.js"></script>
+<script>
+(function(){
+  const box=$("esfera3d");if(!box)return;
+  const ocultar=()=>{box.parentElement.style.display="none"};
+  if(typeof Globe==="undefined"){ocultar();return}
+  const IMG="https://cdn.jsdelivr.net/gh/vasturiano/three-globe/example/img/";
+  const PAISES="https://cdn.jsdelivr.net/gh/vasturiano/globe.gl/example/datasets/ne_110m_admin_0_countries.geojson";
+  const SEDE={lat:18.7,lng:-70.2};
+  const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const size=()=>({w:Math.max(box.clientWidth,1),h:Math.max(box.clientHeight,1)});
+  const norm=t=>(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+  let nombres=null;try{nombres=new Intl.DisplayNames(["es"],{type:"region"})}catch(e){}
+  const nombre=p=>{let n=p.ADMIN||p.NAME||"";try{if(nombres&&/^[A-Z]{2}$/.test(p.ISO_A2))n=nombres.of(p.ISO_A2)||n}catch(e){}return n};
+  function centro(f){
+    const g=f.geometry,polys=g.type==="Polygon"?[g.coordinates]:g.coordinates;
+    let best={lat:0,lng:0,alt:1.2},area=-1;
+    polys.forEach(poly=>{
+      let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+      poly[0].forEach(c=>{if(c[0]<x0)x0=c[0];if(c[0]>x1)x1=c[0];if(c[1]<y0)y0=c[1];if(c[1]>y1)y1=c[1]});
+      const ar=(x1-x0)*(y1-y0);
+      if(ar>area){area=ar;best={lat:(y0+y1)/2,lng:(x0+x1)/2,alt:ar>200?1.7:ar>40?1.2:ar>5?.8:.5}}
+    });
+    return best;
+  }
+  let globe;try{globe=Globe()(box)}catch(e){ocultar();return}
+  let feats=[],hover=null,sel=null;
+  const refresh=()=>globe.polygonAltitude(globe.polygonAltitude()).polygonCapColor(globe.polygonCapColor());
+  const d0=size();
+  globe.width(d0.w).height(d0.h).backgroundColor("#0a0a12")
+    .globeImageUrl(IMG+"earth-blue-marble.jpg").bumpImageUrl(IMG+"earth-topology.png")
+    .showAtmosphere(true).atmosphereColor("#66ccff").atmosphereAltitude(.18)
+    .polygonCapColor(f=>f===sel?"rgba(255,77,94,.55)":f===hover?"rgba(102,204,255,.4)":"rgba(255,77,94,.14)")
+    .polygonSideColor(()=>"rgba(102,204,255,.12)").polygonStrokeColor(()=>"rgba(255,255,255,.55)")
+    .polygonAltitude(f=>f===sel?.06:f===hover?.04:.006).polygonsTransitionDuration(250)
+    .polygonLabel(f=>'<div style="padding:6px 10px;border-radius:8px;background:rgba(5,9,20,.9);color:#fff;font:600 13px Inter,system-ui,sans-serif">'+nombre(f.properties)+"</div>")
+    .onPolygonHover(f=>{hover=f;refresh()}).onPolygonClick(f=>{if(f)seleccionar(f)})
+    .pointAltitude(.012).pointRadius(.22).pointColor(()=>"#ffd23f").pointsMerge(true)
+    .arcColor(()=>["#ff4d5e","#2fd8f0"]).arcStroke(.5).arcDashLength(.5).arcDashGap(.3).arcDashAnimateTime(reduce?0:1800).arcAltitudeAutoScale(.45)
+    .ringColor(()=>t=>"rgba(255,77,94,"+(1-t)+")").ringMaxRadius(5).ringPropagationSpeed(3).ringRepeatPeriod(900)
+    .pointOfView({lat:SEDE.lat,lng:SEDE.lng,altitude:1.9});
+  const test=new Image();test.onerror=()=>{try{globe.globeMaterial().color.set("#1b4f9c")}catch(e){}};test.src=IMG+"earth-blue-marble.jpg";
+  const c=globe.controls();c.autoRotate=!reduce;c.autoRotateSpeed=.5;c.enablePan=false;c.enableZoom=false;c.minDistance=115;c.maxDistance=500;
+  const setTouch=v=>{try{globe.renderer().domElement.style.touchAction=v}catch(e){}};setTouch("pan-y");
+  const tit=$("mundoTit"),txt=$("mundoTxt"),wa=$("mundoWa"),input=$("mundoInput");
+  const setWa=t=>{wa.href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(t)};
+  function seleccionar(f){
+    sel=f;const n=nombre(f.properties),ce=f._c;input.value=n;c.autoRotate=false;
+    globe.pointOfView({lat:ce.lat,lng:ce.lng,altitude:ce.alt},1200);
+    globe.ringsData([{lat:ce.lat,lng:ce.lng}]);
+    globe.arcsData(f.properties.ISO_A2==="DO"?[]:[{startLat:SEDE.lat,startLng:SEDE.lng,endLat:ce.lat,endLng:ce.lng}]);
+    tit.textContent="Seballo Productions en "+n;
+    txt.textContent="Emisora online 24/7, producción de eventos, transmisión en vivo y publicidad local, disponibles en "+n+". Conectamos artistas, negocios y comunidad en todo el mundo.";
+    setWa("Hola, escribo desde "+n+" y quiero información de Seballo Productions");refresh();
+  }
+  function buscar(q){
+    const nq=norm(q);if(!nq)return;
+    if(!feats.length){tit.textContent="Cargando países…";txt.textContent="Un momento y vuelve a buscar.";return}
+    const f=feats.find(x=>x._n===nq||x._e===nq)||feats.find(x=>x._n.indexOf(nq)===0)||feats.find(x=>x._n.indexOf(nq)!==-1||x._e.indexOf(nq)!==-1);
+    if(f)seleccionar(f);else{tit.textContent="No encontramos ese país";txt.textContent="Prueba con otro nombre, por ejemplo «México» o «España».";}
+  }
+  function vistaInicial(){
+    sel=null;input.value="";globe.arcsData([]).ringsData([]);
+    globe.pointOfView({lat:SEDE.lat,lng:SEDE.lng,altitude:1.9},1000);c.autoRotate=!reduce;
+    tit.textContent="Seballo Productions en todo el mundo";
+    txt.textContent="Busca un país o tócalo en el planeta y mira cómo llegamos hasta allí.";
+    setWa("Hola, quiero información de Seballo Productions");refresh();
+  }
+  fetch(PAISES).then(r=>r.json()).then(g=>{
+    feats=g.features.filter(f=>f.properties.ISO_A2!=="AQ");
+    feats.forEach(f=>{f._c=centro(f);f._n=norm(nombre(f.properties));f._e=norm(f.properties.ADMIN)});
+    globe.polygonsData(feats);globe.pointsData(feats.map(f=>({lat:f._c.lat,lng:f._c.lng})));
+    const dl=$("mundoLista");
+    feats.map(f=>nombre(f.properties)).sort((a,b)=>a.localeCompare(b,"es")).forEach(n=>{const o=document.createElement("option");o.value=n;dl.appendChild(o)});
+  }).catch(()=>{});
+  $("mundoForm").addEventListener("submit",e=>{e.preventDefault();buscar(input.value)});
+  input.addEventListener("change",()=>buscar(input.value));
+  const zoom=k=>{const p=globe.pointOfView();globe.pointOfView({lat:p.lat,lng:p.lng,altitude:Math.max(.15,Math.min(4,p.altitude*k))},500)};
+  $("mZoomIn").addEventListener("click",()=>zoom(.6));$("mZoomOut").addEventListener("click",()=>zoom(1.6));$("mReset").addEventListener("click",vistaInicial);
+  const bx=$("mExplore");
+  function setExplore(on){c.enableZoom=on;setTouch(on?"none":"pan-y");box.classList.toggle("explore",on);bx.setAttribute("aria-pressed",on?"true":"false");bx.textContent=on?"Salir de exploración":"Modo exploración"}
+  bx.addEventListener("click",()=>setExplore(bx.getAttribute("aria-pressed")!=="true"));
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&bx.getAttribute("aria-pressed")==="true")setExplore(false)});
+  if("IntersectionObserver" in window)new IntersectionObserver(en=>{if(en[0].isIntersecting)globe.resumeAnimation();else globe.pauseAnimation()}).observe(box);
+  window.addEventListener("resize",()=>{const n=size();globe.width(n.w).height(n.h)});
+})();
+</script>

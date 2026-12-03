@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-display: 'Sora', 'Unbounded', sans-serif;
+  --font-title: 'Unbounded', 'Cinzel', sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+/* Live Ticker & Spatial 4D Animations */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -220% 0;
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes floaty {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+}
+
+@keyframes eq {
+  from {
+    height: 15%;
+  }
+  to {
+    height: 100%;
+  }
+}
+
+@keyframes radar-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes scanline {
+  0% {
+    top: -100%;
+  }
+  100% {
+    top: 200%;
+  }
+}
+
+.animate-shimmer {
+  background-size: 220% 100%;
+  animation: shimmer 8s linear infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+
+.animate-float {
+  animation: floaty 4s ease-in-out infinite;
+}
+
+/* 4D Perspective Ambient Grid */
+.spatial-4d-grid {
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(56, 189, 248, 0.12), transparent 45%),
+    radial-gradient(circle at 80% 50%, rgba(244, 63, 94, 0.1), transparent 45%),
+    radial-gradient(circle at 50% 90%, rgba(251, 191, 36, 0.08), transparent 50%);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060a14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ff4d5a, #1d6be8);
+  border-radius: 999px;
+  border: 2px solid #060a14;
+}
+
+/* Glassmorphic 4D Depth Utilities */
+.glass-panel {
+  background: rgba(18, 27, 47, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.glass-panel-hover {
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-shimmer,
+  .animate-spin-slow,
+  .animate-float {
+    animation: none !important;
+  }
+}

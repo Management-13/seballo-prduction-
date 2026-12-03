@@ -1,0 +1,29 @@
+[
+  {
+    "id": "c1",
+    "name": "Carlos Mendoza",
+    "role": "Cliente · Negocio Local en Arroyo Hondo",
+    "text": "Contratamos a Seballo Productions para la inauguración de nuestra sucursal y la transmisión en vivo fue impecable. Muy buena atención y sonido profesional.",
+    "stars": 5,
+    "date": "Hace 3 días",
+    "approved": true
+  },
+  {
+    "id": "c2",
+    "name": "Lucía Peña",
+    "role": "Oyente 24/7 · Santo Domingo",
+    "text": "Escucho la emisora todos los días en la oficina. La música clasificación A es genial, cero lenguaje pesado y la calidad del audio es nítida.",
+    "stars": 5,
+    "date": "Hace 1 semana",
+    "approved": true
+  },
+  {
+    "id": "c3",
+    "name": "Javier El Verso",
+    "role": "Artista Urbano",
+    "text": "Agradecido con el equipo por la entrevista y la difusión de mi tema en la radio y el portal digital. Tienen un gran alcance en la comunidad.",
+    "stars": 5,
+    "date": "Hace 2 semanas",
+    "approved": true
+  }
+]
